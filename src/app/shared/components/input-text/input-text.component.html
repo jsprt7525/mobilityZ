@@ -1,0 +1,16 @@
+@if(config) {
+<div class="relative m-control-{{config.key}}">
+    <label for="{{ config.key }}" class="m-input-label">
+        @if (config.index) {
+            {{config.index}}.
+        }
+        {{ config.label }}
+    </label>
+    <input  [style]="config.style?.textTransform"  [placeholder]="config.placeholder" [value]="config.value"  class="w-full"
+        [formControl]="control" [maxlength]="config.validations?.maxLength || 1000" pInputText
+        (keypress)="checkRestrictions($event)" (blur)="trimSpace()" id="{{ config.key }}" [readOnly]="config.readonly"/>
+    <small class="p-error text-left absolute top-100 left-0 mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+        {{getError()}}
+    </small>
+</div>
+}

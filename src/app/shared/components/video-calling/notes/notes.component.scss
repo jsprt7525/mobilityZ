@@ -1,0 +1,37 @@
+.m-notes {
+    background-color: #e3e3e3;
+    padding: 9px;
+    border-radius: 20px;
+    .m-notes-inner {
+        height: calc(100vh - 279px);
+        overflow: auto;
+        padding-bottom:20px ;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        .m-message {
+            background-color: var(--m-light-color-900);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+    }
+    .p-inputtext {
+        border-radius: 50px;
+        width: 100%;
+        font-size: 14px;
+        height: 48px;
+        padding-right: 55px;
+    }
+    .primary-btn {
+        right: 6px;
+        position: absolute;
+        bottom: 4px;
+        ::ng-deep.p-button {
+            height: 40px;
+            width: 40px;
+        }
+    }
+}

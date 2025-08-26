@@ -1,0 +1,25 @@
+
+<div class="col-12 flex align-items-center gap-2 justify-content-end">
+  <!-- Back button -->
+   @if (isPrescription && this.role === 'doctor') {
+     <m-file-upload [maxSize]="maxFileSize" [acceptedFiles]="acceptedFormats" (onUpload)="onUploadPrescription($event)"
+     [type]="'prescription'" class="primary-btn" buttonLabel="Prescription"></m-file-upload>
+   }
+  <p-button type="button" class="primary-btn" icon="pi pi-arrow-left" label="Back" (onClick)="onBack()"></p-button>
+
+</div>
+
+@if (tableCols) {
+<m-table [configs]="tableCols" [data]="tableData" (columnClick)="onColumnClick($event)"
+  class="m-table-with-tabs"></m-table>
+}
+
+@if(sidebarVisible && assessments){
+<m-questionnaire-sidebar [sidebarVisible]="sidebarVisible" [assessments]="assessments" (onHide)="sidebarVisible = false"
+  [screenType]="screenType"></m-questionnaire-sidebar>
+}
+
+<p-dialog header="Patient's Report" [modal]="true" [(visible)]="visible" [style]="{ width: '40rem' }"
+  [draggable]="false">
+  <p class="line-height-3">{{report}}</p>
+</p-dialog>

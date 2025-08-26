@@ -1,0 +1,34 @@
+<section class="employer-form">
+  <div class="container container-sm">
+    <h2 class="text-center mb-3">Providers Form</h2>
+    <p class="text-center">
+      Please fill the form below and our sales team will be in touch with you.
+    </p>
+    <form [formGroup]="form">
+      @for (section of sections; track $index) {
+      <h3>{{ section.sectionHeading }}</h3>
+      <div class="grid">
+        @for(config of section.configs; track $index) {
+        <div class="lg:col-4 sm:col-6 col-12 mb-3">
+          <ng-container
+            mDynamicField
+            [group]="form"
+            [config]="config"
+            (onChange)="onFormChange($event)"
+          ></ng-container>
+        </div>
+        }
+      </div>
+      }
+    </form>
+    <div class="grid mt-2">
+      <div class="col-12 text-right">
+        <p-button
+          label="Submit"
+          (onClick)="providersSignUp()"
+          class="primary-btn"
+        ></p-button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<p-checkbox
+  [label]="checkboxLabel"
+  [(ngModel)]="resetCheckbox"
+  [binary]="true"
+  inputId="binary"
+  class="m-custom-checkbox"
+/>
+<div class="flex align-items-center justify-content-between gap-5 mt-4">
+<p-fileUpload
+  #fileUpload
+  mode="basic"
+  chooseLabel="Choose new consent"
+  chooseIcon="pi pi-upload"
+  [accept]="acceptedFormats"
+  [maxFileSize]="maxFileSize"
+  (onSelect)="onSelect($event)"
+  class="gray-btn m-overflow-filename"
+  styleClass="w-full"
+/>
+<p-button label="Update" [disabled]="isDisable" class="primary-btn" (click)="onUpload()"></p-button>
+</div>

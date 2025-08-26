@@ -1,0 +1,17 @@
+@if(config){
+<ng-container [formGroup]="group">
+    <div class="relative m-control-{{config.key}}">
+        <label for="{{ config.key }}" class="m-input-label">
+            @if (config.index) {
+                {{config.index}}.
+            }
+            {{ config.label }}
+        </label>
+        <p-selectButton [options]="config.options" [multiple]="config.multiple" optionLabel="name"
+            [formControl]="control" optionValue="{{config.value}}"></p-selectButton>
+        <small class="p-error text-left absolute top-100 left-0 mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+            {{getError()}}
+        </small>
+    </div>
+</ng-container>
+}

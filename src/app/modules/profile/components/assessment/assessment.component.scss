@@ -1,0 +1,44 @@
+
+.disclaimer {
+    .disclaimer-box {
+        p {
+            font-size: 20px;
+            line-height: 30px;
+        }
+     
+    }
+    .disclaimer-info {
+        @media (max-width:1199px) {
+            flex-direction: column;
+        }
+        .left-wrapper {
+            p {
+                font-size: 18px;
+                line-height: 28px;
+                color: var(--m-text-color);
+                span {
+                    font-family: var(--m-font-semibold);
+                }
+            }
+            .alert-message {
+                font-family: var(--m-font-semibold);
+                font-size: 18px;
+                line-height: 23px;
+                color: var(--m-error-dark);
+                margin-bottom: 20px;
+            }
+        }
+        .right-wrapper {
+            @media (max-width:1199px) {
+                margin:40px auto 0;
+            }
+           
+            .primary-btn {
+                ::ng-deep.p-button {
+                    margin-top: 30px;
+                    max-width: 160px;
+                }
+            }
+        }
+    }
+}

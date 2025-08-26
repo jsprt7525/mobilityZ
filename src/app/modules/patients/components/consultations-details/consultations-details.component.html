@@ -1,0 +1,93 @@
+<div class="col-12 text-right">
+  <!-- Back button -->
+  <p-button type="button" class="primary-btn" icon="pi pi-arrow-left" label="Back" (onClick)="onBack()"></p-button>
+</div>
+<!-- Videos  -->
+@if(assessment){
+<h3 class="m-text-semibold mb-3">Assessment</h3>
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <div class="card flex gap-3 flex-wrap line-height-3 mb-3">
+    @if(assessment.report){
+    {{ assessment.report }}
+    } @else {
+    <div class="card shadow-1 p-3 border-round-xl mb-3">
+      <p style="text-align: center">No Videos Found.</p>
+    </div>
+    }
+  </div>
+</div>
+} @if(videos.length > 0){
+<h3 class="m-text-semibold mb-3">Consultation Videos</h3>
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <div class="card flex gap-3 flex-wrap">
+    @for(video of videos; track $index){
+    <p-image (click)="onVideoClick(video.url)" src="assets/images/video.jpg" alt="Image"
+      class="border-round-lg overflow-hidden" imageClass="w-7rem h-5rem border-round-lg object-cover cursor-pointer"
+      width="80"></p-image>
+    }
+  </div>
+</div>
+} @else {
+<h3 class="m-text-semibold mb-3">Consultation Videos</h3>
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <p style="text-align: center">No Videos Found.</p>
+</div>
+}
+<!-- Screenshots -->
+@if(screenShots.length > 0){
+<h3 class="m-text-semibold mb-3">Consultation Screenshots</h3>
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <div class="card flex gap-3 flex-wrap">
+    @for(screenshot of screenShots; track $index){
+    <div>
+      <p-image [src]="screenshot.url" alt="Image" class="border-round-lg overflow-hidden mb-2"
+        imageClass="w-5rem h-5rem border-round-lg object-cover" width="80" [preview]="true"></p-image>
+      <br/>
+      @if(role === 'admin' && screenshot.coordinates?.length>0){
+      <a class="cursor-pointer" (click)="onCoordinateClick(screenshot?.coordinates)"><b>Coordinate</b></a>
+      }
+    </div>
+    }
+  </div>
+</div>
+
+} @else {
+<h3 class="m-text-semibold mb-3">Consultation Screenshots</h3>
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <p style="text-align: center">No Screenshots Found.</p>
+</div>
+}
+<!-- Notes  -->
+@if(notes.length > 0){
+<h3 class="m-text-semibold mb-3">Notes</h3>
+<div class="card">
+  <div class="flex align-items-center justify-content-between mb-3">
+    <p class="text-xs text-600">
+      Created By: <span class="m-text-semibold">{{ notes[0]?.name }}</span>
+    </p>
+    <p class="text-xs text-600">
+      Date:
+      <span class="m-text-semibold">{{ notes[0]?.created_at | date }}</span>
+    </p>
+  </div>
+  <div class="card shadow-1 p-3 border-round-xl mb-3">
+    @for (note of notes; track $index){
+    <p class="line-height-3 mb-3">{{ note.notes }}</p>
+    }
+  </div>
+</div>
+} @else {
+<div class="card shadow-1 p-3 border-round-xl mb-3">
+  <h3 class="m-text-semibold mb-3">Notes</h3>
+  <p style="text-align: center">No Notes Found.</p>
+</div>
+} @if(coordinates && role === 'admin'){
+<p-sidebar [(visible)]="sidebarVisible" (onHide)="onHideSidebar()" position="right" [dismissible]="false">
+  <ng-template pTemplate="header">
+    <h3>Coordinates</h3>
+  </ng-template>
+  <ng-template pTemplate="content">
+    <pre>{{ coordinates | json }}</pre>
+  </ng-template>
+</p-sidebar>
+}

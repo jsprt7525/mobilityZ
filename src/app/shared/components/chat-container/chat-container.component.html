@@ -1,0 +1,20 @@
+@if(isChatEnabled) {
+    <p-sidebar
+      [(visible)]="isChatEnabled"
+      (onHide)="onHideSidebar()"
+      position="right"
+      [dismissible]="false"
+      [closeOnEscape]="true"
+      [showCloseIcon]="true"
+      [modal]="true"
+      [blockScroll]="true"
+    >
+    <ng-template pTemplate="header">
+      <span class="font-semibold text-xl">Message</span>
+  </ng-template>
+    <m-chat [chatScreen]="chatScreen" [messages]="messages" [metaData]="metaData" [typing]="typing" [receiverId]="receiverId" [appointmentId]="appointmentId"></m-chat>
+    </p-sidebar>
+}
+@else if (!isChatEnabled && chatScreen === 'group' || chatScreen === 'single') {
+    <m-chat class="m-community-chat" [chatScreen]="chatScreen" [messages]="messages" [metaData]="metaData" [receiverId]="receiverId" [appointmentId]="appointmentId" (getOldMessages)="getAllMessages($event)"></m-chat>
+}

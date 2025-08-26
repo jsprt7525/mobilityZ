@@ -1,0 +1,16 @@
+<p-dialog (onHide)="closeDialog()" header="Support" [draggable]="false" [modal]="true" [(visible)]="visible" [style]="{ width: '30%' }">
+  <form [formGroup]="form">
+    @for (section of sections; track $index) {
+    <div class="grid mt-0">
+      @for(config of section.configs; track $index) {
+      <div class="col-12 mb-3">
+        <ng-container mDynamicField [group]="form" [config]="config"></ng-container>
+      </div>
+      }
+      <div class="col-12 text-right">
+        <p-button label="Submit" (onClick)="onSubmitSupport()" class="primary-btn"></p-button>
+      </div>
+    </div>
+    }
+  </form>
+</p-dialog>

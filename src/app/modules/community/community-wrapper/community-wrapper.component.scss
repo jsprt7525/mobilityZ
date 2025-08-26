@@ -1,0 +1,54 @@
+.m-community {
+    min-height: calc(100vh - 145px);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    .m-community-box {
+        background-color: var(--m-light-color-900);
+        box-shadow: 0px 0px 13px 0px #00000040;
+        border-radius: 16px;
+        padding:10px 15px;
+        position: relative;
+        flex:1;
+        &::before {
+            content:"";
+            background-color: var(--m-primary-color-light);
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            left: 10px;
+            top: 10px;
+            z-index: -1;
+            border-radius: 16px;
+        }
+        h4 {
+            font-family: var(--m-font-semibold);
+            font-size: 18px;
+            color: var(--m-text-color-dark);
+        }
+        .m-right {
+            width: 60%;
+            max-width: 600px;
+            >div {
+                flex: 1;
+            }
+            p {
+                font-family: var(--m-font-medium);
+                font-size: 18px;
+                color: #7F7A7A;
+                margin-bottom: 10px;
+            }
+            ::ng-deep.p-image {
+                img {
+                    height: 34px;
+                    border-radius: 50%;
+                }
+            }
+        }
+    }
+}
+::ng-deep.m-community-chat {
+   .m-chat-card-inner {
+        height: calc(100vh - 212px);
+      }
+}

@@ -1,0 +1,93 @@
+.m-doctor-dashboard {
+  .m-card {
+    height: 100%;
+    display: block;
+    text-decoration: none;
+    color: var(--m-text-color);
+    display: flex;
+    flex-direction: column;
+    &.m-total-users {
+      background-color: var(--m-primary-color-dark);
+    }
+    &.m-active-users {
+      background-color: #b3ecf2;
+    }
+    &.m-inactive-users {
+      background-color: var(--m-error-light-200);
+    }
+    &.m-total-appointment {
+      background-color: #e9fafc;
+    }
+    .m-card-header {
+      h4 {
+        font-size: 20px;
+        font-family: var(--m-font-semibold);
+        color: var(--m-text-color);
+      }
+    }
+    .m-card-body {
+      flex: 1;
+      ::ng-deep canvas {
+        min-height: 350px!important;
+      }
+
+      ::ng-deep.p-inline-message {
+        width: 100%;
+        justify-content: flex-start;
+        color: var(--m-text-color);
+        font-family: var(--m-font-semibold);
+        background-color: #ffdcd9;
+        border-radius: 14px;
+      }
+      .primary-btn {
+        ::ng-deep.p-button {
+          padding-left: 23px;
+          padding-right: 23px;
+        }
+      }
+      .screen-box {
+        background-color: var(--m-primary-color-light);
+        border-radius: 10px;
+        padding: 10px;
+        &:nth-child(2) {
+          background-color: #ffdfbb;
+        }
+        &:nth-child(3) {
+          background-color: #ffc1c1;
+        }
+        h4 {
+          color: var(--m-text-color);
+          font-size: 18px;
+          font-family: var(--m-font-bold);
+        }
+      }
+      ::ng-deep.w-full-image {
+        img {
+          width: 100%;
+        }
+      }
+      ::ng-deep.m-message-dashboard {
+        .p-messages {
+          .p-message {
+            margin: 0;
+            background: var(--m-primary-color-light);
+            border: solid var(--m-primary-color-dark);
+            border-width: 0 0 0 6px;
+            color: var(--m-text-color);
+            cursor: pointer;
+            .p-message-wrapper {
+              align-items: flex-start;
+              h4 {
+                font-family: var(--m-font-semibold);
+                font-size: 18px;
+              }
+              i {
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

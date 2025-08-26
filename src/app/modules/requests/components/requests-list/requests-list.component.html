@@ -1,0 +1,43 @@
+<div class="m-appointment">
+  <p-tabView (onChange)="onTabChange($event)" [activeIndex]="activeIndex">
+    <p-tabPanel header="All Requests">
+      @if (tableCols && tableData) {
+      <m-table
+        [configs]="tableCols"
+        [data]="tableData"
+        (columnClick)="onColumnClick($event)"
+        class="m-table-with-tabs"
+      ></m-table>
+      }
+    </p-tabPanel>
+    <p-tabPanel header="Employer's Requests">
+      @if (tableCols && tableData) {
+      <m-table
+        [configs]="tableCols"
+        [data]="tableData"
+        (columnClick)="onColumnClick($event)"
+        class="m-table-with-tabs"
+      ></m-table>
+      }
+    </p-tabPanel>
+    <p-tabPanel header="Provider's Requests">
+      @if (tableCols && tableData) {
+      <m-table
+        [configs]="tableCols"
+        [data]="tableData"
+        (columnClick)="onColumnClick($event)"
+        class="m-table-with-tabs"
+      ></m-table>
+      }
+    </p-tabPanel>
+    <!-- <p-tabPanel header="Declined Requests">
+      @if (tableCols && tableData) {
+      <m-table
+        [configs]="tableCols"
+        [data]="tableData"
+        (columnClick)="onColumnClick($event)"
+      ></m-table>
+      }
+    </p-tabPanel> -->
+  </p-tabView>
+</div>

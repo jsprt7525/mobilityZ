@@ -1,0 +1,16 @@
+<div>
+    <m-header></m-header>
+    <m-sidebar></m-sidebar>
+    <div class="main-app-wrapper">
+        <div class="inner-app-wrapper">
+            @if((getVideoStatus !== 'active')) {
+                <router-outlet></router-outlet>
+            }
+            @if( getVideoStatus !== 'stop' && getVideoStatus !== '') {
+                <div [ngClass]="{'active': getVideoStatus == 'active', 'hide':getVideoStatus == 'hide'}">
+                    <m-video-call [videoData]="videoData"></m-video-call>
+                    </div>
+            }
+        </div>
+    </div>
+</div>

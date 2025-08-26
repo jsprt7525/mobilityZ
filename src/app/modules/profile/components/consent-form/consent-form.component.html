@@ -1,0 +1,56 @@
+<div class="pt-2">
+  <div class="grid">
+    @if(!showButtons){
+    <div class="col-12">
+      <iframe [src]="urlSafe" frameborder="0"></iframe>
+      <div class="flex align-items-center gap-5 mt-4">
+        <div *ngFor="let category of acceptanceOptions"  class="custom-radio-btn flex align-items-center">
+          <p-radioButton
+            [inputId]="category.key"
+            name="category"
+            [value]="category"
+            [(ngModel)]="selectedOption"
+            (onClick)="onAcceptanceClick($event)"
+           
+          />
+          <label [for]="category.key" class="ml-2">{{ category.name }}</label>
+        </div>
+      </div>
+    </div>
+    }
+    <div class="col-12" [ngClass]="{ disable: !showButtons }">
+      <div class="m-consent-form-right">
+        <div class="m-sign-box mb-5">
+          <p>Sign Here</p>
+          <canvas
+            width="1000"
+            height="300"
+            #canvas
+            (click)="stopDrawing()"
+          ></canvas>
+        </div>
+        <div class="flex align-items-center justify-content-between gap-3">
+          <p-button
+          label="Go Back"
+          (click)="onBack()"
+          class="primary-btn"
+        ></p-button>
+          <div class="flex align-items-center gap-3">
+            <p-button
+              type="button"
+              class="gray-btn"
+              label="Clear"
+              (click)="clear()"
+            ></p-button>
+            <p-button
+              label="Submit"
+              [disabled]="invalidSignature"
+              (click)="submitSignature()"
+              class="primary-btn"
+            ></p-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

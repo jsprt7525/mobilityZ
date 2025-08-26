@@ -1,0 +1,339 @@
+@if(role == 'doctor'){
+<div class="m-doctor-dashboard">
+    <div class="grid">
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3">
+                    <h4>Today's Telehealth Calls</h4>
+                </div>
+                <div class="m-card-body pb-3">
+                    @if(teleHealthCalls && teleHealthCalls.length)
+                    {
+                    <ul class="list-none p-0 m-0 flex flex-column gap-3 max-h-16rem overflow-auto px-3 py-1">
+                        @for (call of teleHealthCalls; track
+                        $index) {
+                        <li class="flex align-items-center justify-content-between">
+                            <span class="text-base">{{ call?.patient | titlecase }}</span>
+                            <span class="flex justify-content-end align-items-center gap-3 text-sm">
+                                <time>{{ call?.start_time | date : "h:mm a" }}</time>
+                                @if( getVideoStatus == 'stop' || getVideoStatus == '') {
+                                <p-button icon="pi pi-phone" [disabled]="call.onCall == false" class="primary-btn m-circle-btn"
+                                    (click)="makeCall(call)"></p-button>
+                                    <!-- <p-button label="Notes" [disabled]="call.onCall == false" class="primary-btn" (click)="navigateToNotes(call)"
+                                    ></p-button> -->
+                                }
+                            </span>
+                        </li>
+                        }
+                        <!-- }
+                        @else {
+                        <li>No Records Found!</li>
+                        } -->
+                    </ul>
+                    }
+                    @else {
+                    <p class="flex align-items-center justify-content-center h-full py-3">No Records Found!</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3">
+                    <h4>Patients Waiting For Approval</h4>
+                </div>
+                <div class="m-card-body pb-3">
+                    @if (pendingForApproval && pendingForApproval.length) {
+                    <ul class="list-none p-0 m-0 flex flex-column gap-3 max-h-16rem overflow-auto px-3 py-1">
+                        @for (request of pendingForApproval; track $index) {
+                        <li class="flex align-items-center justify-content-between">
+                            <span class="text-base">{{ request.name | titlecase }}</span>
+                            <span class="flex justify-content-end align-items-center gap-3 text-sm">
+                                <time>{{ request.start_time | date : 'MMM d, y, h:mm a' }}</time>
+                                <p-button type="button" class="primary-btn" label="Approve"
+                                    (click)="appointmentRequestApi(request, 'approve')"></p-button>
+                                <p-button type="button" class="delete-btn" label="Decline"
+                                    (click)="rejectAppointmentDialog(request, 'reject')"></p-button>
+                                <!-- <i
+                                    class="pi pi-user border-1 border-solid border-300 text-400 w-2rem h-2rem border-round-md flex align-items-center justify-content-center cursor-pointer"></i> -->
+                            </span>
+                        </li>
+                        }
+                    </ul>
+                    }
+                    @else {
+                    <p class="flex align-items-center justify-content-center h-full py-3">No Records Found!</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pr-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Patients</h4>
+                    <p-dropdown [options]="duration" (onChange)="onMonthChange($event, 'patient')"
+                        [(ngModel)]="lineAnalyticsMonth" optionLabel="name" placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <m-chart [type]="'line'" [data]="data" [options]="options" [height]="350" />
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pl-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Analytics</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="barAnalyticsMonth"
+                        (onChange)="onMonthChange($event, 'barAnalytics')" optionLabel="name"
+                        placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <!-- @if(basicData && basicData.length){ -->
+                    <m-chart [type]="'bar'" [data]="basicData" [options]="analyticsOptions" [height]="350" />
+                    <!-- }
+                    @else  {
+                <p class="flex align-items-center justify-content-center h-full">No Data Found!</p>
+            } -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+}
+@else if(role === 'patient') {
+<div class="m-doctor-dashboard">
+    <div class="grid">
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3">
+                    <h4>Next Steps</h4>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <div class="flex flex-column gap-3">
+                        <p-messages class="m-message-dashboard" [routerLink]="'/main/profile/assessment'">
+                            <ng-template pTemplate>
+                                <i class="pi pi-check-circle"></i>
+                                <div class="ml-2">
+                                    <h4>Take Screen 1</h4>
+                                    <!-- <p>Change a few things up and try submitting again.</p> -->
+                                </div>
+                            </ng-template>
+                        </p-messages>
+                        <p-messages class="m-message-dashboard" [routerLink]="'/main/appointments'">
+                            <ng-template pTemplate>
+                                <i class="pi pi-check-circle"></i>
+                                <div class="ml-2">
+                                    <h4>Book Screen 2</h4>
+                                    <!-- <p>Change a few things up and try submitting again.</p> -->
+                                </div>
+                            </ng-template>
+                        </p-messages>
+                    </div>
+                </div>
+                <div class="m-card-header p-3">
+                    <h4>Today's Telehealth Calls</h4>
+                </div>
+                <div class="m-card-body">
+                    @if(teleHealthCalls && teleHealthCalls.length)
+                    {
+                    <ul class="list-none p-0 m-0 flex flex-column gap-3 max-h-8rem overflow-auto px-3 py-1">
+                        @for (call of teleHealthCalls; track
+                        $index) {
+                        <li class="flex align-items-center justify-content-between">
+                            <span class="text-base">{{ call.patient }}</span>
+                            <span class="flex justify-content-end align-items-center gap-3 text-sm">
+                                <time>{{ call.start_time | date : 'h:mm a' }}</time>
+                                <!-- <i class="pi pi-user border-1 border-solid border-300 text-400 w-2rem h-2rem border-round-md flex align-items-center justify-content-center cursor-pointer"></i> -->
+                            </span>
+                        </li>
+                        }
+                    </ul>
+                    }
+                    @else {
+                    <p class="flex align-items-center justify-content-center h-full">No Records Found!</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pl-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                 <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>MSK Injury Care Map</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="injuryCareMapMonth" optionLabel="name"
+                        placeholder="Last 6 months" (onChange)="onMonthChange($event, 'injuryCareMap')"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                     <p-chart [type]="'bar'" [data]="injuryCareMap" [options]="options1" height="350"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="grid">
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>MSK Health Graph</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="dummyMonth" optionLabel="name"
+                        placeholder="Last 6 months" [disabled]="true"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <p-chart type="line" [data]="dummyData" [options]="options" height="350" />
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pl-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Health Report</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="dummyMonth" [disabled]="true" optionLabel="name"
+                        placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <div class="grid">
+                        <div class="col-12">
+                            <p-chart type="line" [data]="dummyData2" [options]="options" height="180" />
+                        </div>
+                        <div class="lg:col-6 col-12">
+                            <h4 class="text-center m-text-medium text-lg">Muscle Activity</h4>
+                            <p-chart type="line" [data]="dummyData3" [options]="options" />
+                        </div>
+                        <div class="lg:col-6 col-12">
+                            <h4 class="text-center m-text-medium text-lg">Stress</h4>
+                            <p-chart type="line" [data]="dummyData3" [options]="options" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> -->
+</div>
+} @else if(role === 'admin') {
+<div class="m-doctor-dashboard">
+    <div class="grid">
+        <div class="xl:col-4 sm:col-6 col-12 mb-3">
+            <a routerLink="../doctor" class="m-card shadow-2 border-round-xl m-total-users">
+                <div class="m-card-header p-3">
+                    <p class="mb-3">Total Number of Doctors</p>
+                    <h4>{{ numberOfDoctors }}</h4>
+                </div>
+            </a>
+        </div>
+        <div class="xl:col-4 sm:col-6 col-12 mb-3">
+            <a routerLink="../patient" class="m-card shadow-2 border-round-xl m-active-users">
+                <div class="m-card-header p-3">
+                    <p class="mb-3">Total Number of Patients</p>
+                    <h4>{{ numberOfPatients }}</h4>
+                </div>
+            </a>
+        </div>
+        <div class="xl:col-4 sm:col-6 col-12 mb-3">
+            <a routerLink="../appointments" class="m-card shadow-2 border-round-xl m-total-appointment">
+                <div class="m-card-header p-3">
+                    <p class="mb-3">Total Number of Appointments</p>
+                    <h4>{{ totalNumberOfAppointments }}</h4>
+                </div>
+            </a>
+        </div>
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3">
+                    <h4>Today's Telehealth Calls</h4>
+                </div>
+                <div class="m-card-body pb-3">
+                    @if(teleHealthCalls && teleHealthCalls.length)
+                    {
+                    <ul class="list-none p-0 m-0 flex flex-column gap-3 max-h-16rem overflow-auto px-3 py-1">
+                        @if(teleHealthCalls?.length){ @for (call of teleHealthCalls; track
+                        $index) {
+                        <li class="flex align-items-center justify-content-between">
+                            <span class="text-base">{{ call.patient }}</span>
+                            <span class="flex justify-content-end align-items-center gap-3 text-sm">
+                                <time>{{ call.start_time | date : "h:mm a" }}</time>
+                                <!-- <p-button icon="pi pi-phone" class="primary-btn m-circle-btn" (click)="makeCall(call)">
+                                </p-button>  -->
+                            </span>
+                        </li>
+                        } }
+                    </ul>
+                    }
+                    @else {
+                    <p class="flex align-items-center justify-content-center h-full">No Records Found!</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3">
+                    <h4>Doctors Waiting for Approval</h4>
+                </div>
+                <div class="m-card-body pb-3">
+                    @if(pendingDocRequests && pendingDocRequests.length)
+                    {
+                    <ul class="list-none p-0 m-0 flex flex-column gap-3  max-h-16rem overflow-auto px-3 py-1">
+                        @for (request of
+                        pendingDocRequests.slice(0, 4); track $index) {
+                        <li class="flex align-items-center justify-content-between">
+                            <span class="text-base">{{ request.name }}</span>
+                            <span class="flex justify-content-end align-items-center gap-3 text-sm">
+                                <time>{{ request.created_at | date }}</time>
+                                <p-button type="button" class="primary-btn" label="Approve"
+                                    (click)="approveDocRequest(request, 'approve')"></p-button>
+                                <p-button type="button" class="delete-btn" label="Decline"
+                                    (click)="rejectDocRequest(request, 'reject')"></p-button>
+                            </span>
+                        </li>
+                        }
+                    </ul>
+                    } @else {
+                    <p class="flex align-items-center justify-content-center h-full">No Records Found!</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="xl:col-6 col-12 xl:pl-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Injury Analytics</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="injuryAnalyticsMonth"
+                        (onChange)="onMonthChange($event, 'injuryAnalytics')" optionLabel="name"
+                        placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3 m-injury-analytics">
+                    <m-chart [type]="'doughnut'" [data]="injuryAnalytics" [options]="basicOptions" />
+                </div>
+            </div>
+        </div> -->
+        <div class="xl:col-6 col-12 xl:pr-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Users</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="numberOfUserMonth"
+                        (onChange)="onMonthChange($event, 'numberOfUsers')" optionLabel="name"
+                        placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <m-chart [type]="'bar'" [data]="numberOfUsers" [options]="options" [height]="350" />
+                </div>
+            </div>
+        </div>
+        <div class="xl:col-6 col-12 xl:pl-3 mb-3">
+            <div class="m-card shadow-2 border-round-xl">
+                <div class="m-card-header p-3 pb-0 flex align-items-center justify-content-between">
+                    <h4>Appointments</h4>
+                    <p-dropdown [options]="duration" [(ngModel)]="numberOfAppointmentsMonth"
+                        (onChange)="onMonthChange($event, 'numberOfAppointments')" optionLabel="name"
+                        placeholder="Last 6 months"></p-dropdown>
+                </div>
+                <div class="m-card-body px-3 pb-3">
+                    <m-chart [type]="'line'" [data]="numberOfAppointments" [options]="options" [height]="350" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}

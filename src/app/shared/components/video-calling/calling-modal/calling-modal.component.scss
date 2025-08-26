@@ -1,0 +1,50 @@
+::ng-deep {
+    .reject-call {
+        .p-button {
+            padding: 0;
+            height: 50px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #f00;
+            border: none;
+            svg {
+                path {
+                    fill: var(--m-light-color-900);
+                }
+            }
+        }
+    }
+}
+.user_image {
+    height: 140px;
+    width: 140px;
+    border-radius: 50%;
+}
+
+.m-user-image-wrapper1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    .m-user-image-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 140px;
+        width: 140px;
+        border-radius: 50%;
+        background-color: var(--m-primary-color);
+        .m-user-name {
+            font-size: 30px;
+            font-family: var(--m-font-semibold);
+            color: var(--m-primary-color-dark);
+        }
+    }
+}
+.timer_ {
+    margin-top: 16px;
+    font-size: 14px;
+}

@@ -1,0 +1,72 @@
+<form [formGroup]="globalSettings">
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Consent Pdf</h3>
+    <div class="card flex justify-content-center">
+      <p-button styleClass="m-table-action-icon p-0 m-primary-color" icon="pi pi-eye" pTooltip="View"
+        (click)="onViewClick()" tooltipPosition="bottom" [rounded]="true" [text]="true" />
+      <p-button styleClass="m-table-action-icon p-0 m-primary-color" icon="pi pi-pencil" pTooltip="Edit"
+        tooltipPosition="bottom" (click)="onEditClick()" [rounded]="true" [text]="true" />
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Computer Vision</h3>
+    <div class="flex align-items-center gap-2">
+      <label for="switch1" class="m-text-semibold"> {{ computerVision }}</label>
+      <p-inputSwitch inputId="switch1" formControlName="computerVision"
+        (onChange)="onSelectionChange($event, 'computerVision')" />
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Payment Required</h3>
+    <div class="flex align-items-center gap-2">
+      <label for="switch1" class="m-text-semibold"> {{ paymentRequired }}</label>
+      <p-inputSwitch inputId="switch2" formControlName="paymentRequired"
+        (onChange)="onSelectionChange($event, 'paymentRequired')" />
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Consultation Charges</h3>
+    <div class="flex align-items-center gap-2">
+      <p-inputGroup>
+        <p-inputNumber formControlName="consultationCharge" inputId="currency-us" [min]="0" mode="currency" currency="USD"
+          locale="en-US" />
+        <p-button [disabled]="!globalSettings.value.consultationCharge" class="primary-btn" icon="pi pi-check"
+          (click)="consultationAmount()"></p-button>
+      </p-inputGroup>
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Video Recording</h3>
+    <div class="flex align-items-center gap-2">
+      <label for="switch1" class="m-text-semibold"> {{ videoRecording }}</label>
+      <p-inputSwitch inputId="switch2" formControlName="videoRecording"
+        (onChange)="onSelectionChange($event, 'videoRecording')" />
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Maximum Video Recording Duration</h3>
+    <div class="flex align-items-center gap-2">
+      <p-inputGroup>
+        <p-inputNumber formControlName="recordingDuration" [min]='5' suffix=" Sec"/>
+        <p-button [disabled]="!globalSettings.value.recordingDuration" class="primary-btn" icon="pi pi-check"
+          (click)="videoRecordingDuration()"></p-button>
+      </p-inputGroup>
+    </div>
+  </div>
+
+  <div class="card flex align-items-center justify-content-between shadow-1 p-3 border-round-xl mb-3">
+    <h3 class="m-text-semibold">Minimum threshold time for appointment booking (Minutes)</h3>
+    <div class="flex align-items-center gap-2">
+      <p-inputGroup>
+        <p-inputNumber formControlName="thresholdTime" [min]='1' [max]='120' suffix=" Min"/>
+        <p-button [disabled]="!globalSettings.value.thresholdTime" class="primary-btn" icon="pi pi-check"
+          (click)="thresholdTimeUpdate()"></p-button>
+      </p-inputGroup>
+    </div>
+  </div>
+</form>

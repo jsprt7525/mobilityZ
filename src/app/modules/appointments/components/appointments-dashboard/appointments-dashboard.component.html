@@ -1,0 +1,42 @@
+<div class="m-appointment relative">
+  @if(!isDoctor && !isAdmin){
+  <p-button label="Add Appointment" class="primary-btn m-fixed-btn" routerLink="doctors" icon="pi pi-plus"></p-button>
+  }
+  <p-tabView (onChange)="onTabChange($event)" [(activeIndex)]="activeIndex">
+    @if(isDoctor || isPatient) {
+    <p-tabPanel header="Pending Requests">
+      <ng-container *ngTemplateOutlet="tableTemplate"></ng-container>
+    </p-tabPanel>
+    }
+    @else if (isAdmin) {
+    <p-tabPanel header="Pending Approvals">
+      <ng-container *ngTemplateOutlet="tableTemplate"></ng-container>
+    </p-tabPanel>
+    }
+    <p-tabPanel header="Upcoming Appointments">
+      <ng-container *ngTemplateOutlet="tableTemplate"></ng-container>
+    </p-tabPanel>
+
+    <p-tabPanel header="Completed Appointments">
+      <ng-container *ngTemplateOutlet="tableTemplate"></ng-container>
+    </p-tabPanel>
+
+    <p-tabPanel header="Cancelled Appointments">
+      <ng-container *ngTemplateOutlet="tableTemplate"></ng-container>
+    </p-tabPanel>
+
+    @if(isDoctor) {
+    <p-tabPanel header="Schedule" headerStyleClass="button-type">
+      <m-full-calender class="m-full-calendar" [events]="events" [reload]="reloadCalendar" (onAddSlot)="addSlot($event)"
+        (onEditSlot)="deleteSlot($event)"></m-full-calender>
+    </p-tabPanel>
+    }
+  </p-tabView>
+</div>
+
+<ng-template #tableTemplate>
+  @if (tableConfig && tableData) {
+  <m-table [configs]="tableConfig" [data]="tableData" (columnClick)="onColumnClick($event)"
+    class="m-table-with-tabs"></m-table>
+  }
+</ng-template>

@@ -1,0 +1,8 @@
+@if (role != 'admin'){
+<m-support-form (submit)="submitQuery($event)" (close)="closeDialog()" [visible]="isVisible"></m-support-form>
+} 
+@else {
+    @if(tableCols){
+        <m-support-list #listComponent [tableCols]="tableCols" [tableData]="tableData" (resolveQuery)="resolveQuery($event)"></m-support-list>
+    }
+}

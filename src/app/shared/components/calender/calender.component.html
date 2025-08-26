@@ -1,0 +1,11 @@
+@if (config) {
+    <ng-container [formGroup]="group" *ngIf="config">
+        <div class="relative m-control-{{config.key}}">
+            <label for="{{ config.key }}"  class="m-input-label">{{ config.label }}</label>
+            <p-calendar dateFormat="mm-dd-yy" [maxDate]="config.maxDate" [readonlyInput]="true" [iconDisplay]="'input'" [showIcon]="true" [formControl]="control" styleClass="w-full" panelStyleClass="min-w-min"></p-calendar>
+            <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+                {{getError()}}
+            </small>
+        </div>
+    </ng-container>
+}

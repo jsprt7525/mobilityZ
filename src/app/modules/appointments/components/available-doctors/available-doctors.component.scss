@@ -1,0 +1,18 @@
+::ng-deep {
+    .p-datatable {
+        .p-datatable-tbody {
+            .last-col {
+                background-color: var(--m-light-color-900);
+            }
+        }
+        tr {
+            th,td {
+                min-width: 175px;
+            }
+        }
+        .last-col {
+            position: sticky;
+            right: 0;
+        }
+    }
+}

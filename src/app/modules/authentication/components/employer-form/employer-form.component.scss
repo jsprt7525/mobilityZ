@@ -1,0 +1,19 @@
+.employer-form {
+    background-color: var(--m-light-color-800);
+    padding: 37px 0;
+    h2 {
+        font-size: 35px;
+        font-family: var(--m-font-medium);
+        @media (max-width:575px) {
+            font-size: 29px; 
+        }
+    }
+    h3 {
+        font-size: 18px;
+        font-family: var(--m-font-semibold);
+        margin: 25px 0 10px;
+    }
+    ::ng-deep.p-inputtext {
+        width: 100%;
+    }
+}

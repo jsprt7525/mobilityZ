@@ -1,0 +1,11 @@
+<div>
+  <textarea class="w-full" rows="2" pInputTextarea [(ngModel)]="value"></textarea>
+</div>
+
+@if(isCheckBox && role === 'doctor'){
+<p-checkbox [(ngModel)]="slotAvailable" binary="true" label="Make a slot available"
+  class="m-custom-checkbox mt-3"></p-checkbox>
+}
+
+<p-button label="Submit" class="primary-btn block mt-3" styleClass="w-full" (click)="submit()"
+  [disabled]="!value.trim()"></p-button>

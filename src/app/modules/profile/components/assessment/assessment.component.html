@@ -1,0 +1,56 @@
+<div class="disclaimer">
+        <div class="disclaimer-info">
+            <div class="left-wrapper">
+                @if(!showQuestionnaire){
+                <div class="questions">
+                    <div class="grid">
+                        <div class="col-12">
+                            <div class="alert-message">
+                                If this is an emergency, please call 911 or go to your nearest emergency center.
+                            </div>
+                            <p class="question-label">What hurts?</p>
+                            <div class="question-content" style="position: relative;">
+                                @if (bodyParts) {
+                                    <p-selectButton [options]="bodyParts" [(ngModel)]="whatHurtsData" (onOptionClick)="onSelectedItem($event)" optionLabel="label" [multiple]="true"
+                                    optionValue="value"></p-selectButton>
+                                }
+                                @if(err) {
+                                    <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs">
+                                        Please select a body part to proceed
+                                    </small>
+                                    }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid">
+                        @for (config of configs; track $index) {
+                            <div class="col-12">
+                                <ng-container mDynamicField [group]="form" [config]="config" (onChange)="onFormChange($event)"></ng-container>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            @else {
+                <div>
+                    @if(patientAssessmentId){
+                        <div class="alert-message">
+                            If this is an emergency, please call 911 or go to your nearest emergency center.
+                        </div>
+                        <m-questionnaire [patientAssessmentId]="patientAssessmentId"></m-questionnaire>
+                    }
+                </div>
+            }
+            </div>
+            <div class="right-wrapper">
+                @if(!showQuestionnaire){
+                <div class="relative">
+                    <m-pain-points (selectedParts)="selectedPainPointParts($event)"></m-pain-points>
+                </div>
+                    <div class="text-right">
+                        <p-button label="Next" (click)="onSubmitAssessment()" class="primary-btn"></p-button>
+                    </div>
+                }
+            </div>
+        </div>
+</div>

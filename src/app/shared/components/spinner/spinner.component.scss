@@ -1,0 +1,36 @@
+.loader-wrapper {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+::ng-deep .p-progress-spinner {
+    background-color: var(--m-primary-color);
+    border-radius: 10px;
+    width: 80px!important;
+    height: 80px!important;
+}
+
+:host ::ng-deep .p-progress-spinner-circle {
+    animation: custom-progress-spinner-dash 2.5s ease-in-out infinite, 7s ease-in-out infinite;
+    stroke: var(--m-light-color);
+}
+
+@keyframes custom-progress-spinner-dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -35px;
+    }
+    100% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -124px;
+    }
+}

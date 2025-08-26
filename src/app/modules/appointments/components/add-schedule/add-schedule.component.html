@@ -1,0 +1,63 @@
+<form class="form" [formGroup]="form" >
+    <div>
+      <div>
+        <m-input-radio [group]="form" selectedValueKey="value" [config]="configs.radioButton" (change)="onRadioChange($event)"></m-input-radio>
+      </div>
+      <div formArrayName="slots">
+        <p class="formMainSubCaption mb-1">Slots</p>
+        @for(fields of dynamicArrayForm().controls; track fields; let index = $index) {
+          <div [formGroupName]="index">
+          <div class="flex gap-3 align-items-center mb-4">
+            <div class="relative flex-auto">
+              <p-dropdown appendTo="body" styleClass="w-full" formControlName="start_time" (onChange)="onDropdownChange($event,index)"
+                [options]="StartTimeOptions" placeholder="Start Time"></p-dropdown>
+                <small class="absolute top-100 left-0 p-error text-xs mt-1" *ngIf="form.get('slots')?.get(index.toString())?.get('start_time')?.invalid && form.get('slots')?.get(index.toString())?.get('start_time')?.touched">
+                  Please select start time.
+                </small>
+            </div>
+            <div class="relative flex-auto">
+              <p-dropdown appendTo="body" styleClass="w-full" formControlName="end_time" [options]="endTimeOptions[index]"
+                placeholder="End Time"></p-dropdown>
+                <small class="absolute top-100 left-0 p-error text-xs mt-1" *ngIf="form.get('slots')?.get(index.toString())?.get('end_time')?.invalid && form.get('slots')?.get(index.toString())?.get('end_time')?.touched">
+                  Please select end time.
+                </small>
+            </div>
+            <div class="relative">
+              @if (!index) {
+              <div class="primary-btn">
+                <button (click)="addDynamicFields()" pButton pRipple type="button" icon="pi pi-plus"
+                  class="right-btn iconButton px-0"></button>
+              </div>
+              }
+              @if(index) {
+              <div class="delete-btn">
+                <button pButton pRipple type="button" (click)="removeDynamicField(index)" icon="pi pi-minus"
+                  class="right-btn iconButton  px-0"></button>
+              </div>
+              }
+            </div>
+          </div>
+        
+        </div>
+        }
+
+      </div>
+      <div class="pt-1">
+        <p-checkbox formControlName="recurring" binary="true" label="Reoccur Daily" class="m-custom-checkbox"
+          (onChange)="reOccurringChange($event);"></p-checkbox>
+      </div>
+      @if(reOccurringCheckbox){
+      <div class="pt-3 mb-4 relative">
+        <p-dropdown appendTo="body" styleClass="w-full" [formControlName]="configs.recurring.key" [options]="configs.recurring.options"
+        [placeholder]="configs.recurring.placeholder" optionLabel="name" optionValue="value"></p-dropdown>
+        <small class="absolute top-100 left-0 p-error text-xs mt-1" *ngIf="form.get('recurring_type')?.errors?.['required'] && form.get('recurring_type')?.touched">
+          Please choose Reoccur type.
+        </small>
+        @if (form.controls['recurring_type'].value && !isWeekEnd) {
+          <p-checkbox formControlName="excludeWeekends" binary="true" label="Exclude Weekends" class="m-custom-checkbox mt-3"></p-checkbox>
+        }
+      </div>
+      }
+    </div>
+    <p-button label="Add" class="primary-btn block mt-3" styleClass="w-full" (click)="addSlot()"></p-button>
+  </form>

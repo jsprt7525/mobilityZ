@@ -1,0 +1,10 @@
+<div class="flex flex-column align-items-center mt-2">
+    <p class="text-center mb-3">We have sent a code to your email {{email | lowercase}}</p>
+    <p-inputOtp pAutoFocus [autofocus]="true" [(ngModel)]="value" (onChange)="onValueChange($event)" [integerOnly]="true" (keydown)="onKeyDown($event)"></p-inputOtp>
+    <p *ngIf="display" class=" mt-4 text-sm">Resend OTP in <span class="m-text-semibold">{{display}}s</span></p>
+    <p *ngIf="showResendOtp" class="mt-4 text-sm">Didn't get the OTP? <span (click)="resendOtp()"
+            class="cursor-pointer m-primary-color m-text-semibold">Resend OTP</span></p>
+</div>
+<div>
+    <p-button label="Verify" [disabled]="isDisable" class="primary-btn block mt-5" styleClass="w-full" (click)="sendOtpValue()"></p-button>
+</div>

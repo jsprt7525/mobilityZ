@@ -1,0 +1,11 @@
+<img *ngIf="data?.type == 'screenshot'" [src]="data?.data">
+<p *ngIf="data?.type == 'recording' && data?.auto == true">Maximum video time exceeded! Do you want to upload this video.</p>
+<p *ngIf="data?.type == 'recording' && data?.auto == false">Do you want to upload this video?</p>
+<div class="flex gap-4 align-items-center justify-content-center pt-5">
+    <p-button type="button" class="accept-call primary-btn m-circle-btn" (click)="onUpload()">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368"><path d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>    
+    </p-button>
+    <p-button type="button" class="reject-call delete-btn m-circle-btn" (click)="cancel()">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#5f6368"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+    </p-button>
+</div>

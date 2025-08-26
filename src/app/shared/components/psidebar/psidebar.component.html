@@ -1,0 +1,11 @@
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  (onHide)="onHideSidebar()"
+  position="right"
+  [modal]="true"
+  [dismissible]="false"
+  [showCloseIcon]="false"
+  [closeOnEscape]="isEscape"
+>
+  <ng-content></ng-content>
+</p-sidebar>

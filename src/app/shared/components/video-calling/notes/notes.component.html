@@ -1,0 +1,11 @@
+<div class="m-notes">
+    <div class="m-notes-inner flex flex-column gap-3"  #myScrollContainer>
+        @for (note of notes; track $index) {
+            <p class="m-message line-height-3">{{note}}</p>
+        }
+    </div>
+    <div class="relative">
+        <input #messageField pInputText type="text" placeholder="Add a note" [(ngModel)]="note" />
+        <p-button class="primary-btn m-circle-btn" (click)="saveNotes()">Add</p-button>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+<m-auth-wrapper>
+    <form [formGroup]="form">
+        <div class="auth-form w-full">
+            <h2 class="capitalize text-4xl font-normal text-800 m-0">Create Account</h2>
+            <div class="grid">
+                @for (config of configs; track $index) {
+                    <div class="lg:col-6 col-12 mb-3">
+                        <ng-container mDynamicField [group]="form" [config]="config" (onChange)="onFormChange($event)"></ng-container>
+                    </div>
+                }
+                <div class="lg:col-6 col-12 lg:col-offset-3 ">
+                    <p-button label="Create Account" [disabled]="!form.valid" (onClick)="signUp()" styleClass="w-full px-0" class="primary-btn"></p-button>
+                </div>
+            </div>
+        </div>
+    </form>
+</m-auth-wrapper>

@@ -1,0 +1,86 @@
+.questionnaire {
+    .questions {
+        .question-content {
+            margin-top: 22px;
+            &:first-child {
+                margin: 0;
+            }
+            .m-form-label{
+                font-family: var(--m-font-medium);
+                font-size: 16px;
+                line-height: 28px;
+                color: var(--m-text-colors);
+                margin-bottom: 5px;
+                display: block;
+            }
+            ::ng-deepm-select,::ng-deepm-input-text {
+                label {
+                    font-family: var(--m-font-medium);
+                    font-size: 16px;
+                    line-height: 28px;
+                    color: var(--m-text-colors);
+                    margin-bottom: 5px;
+                    display: block;
+                }
+            }
+            ::ng-deep.custom-radio-btn {
+                display: flex;
+                flex-wrap: wrap;
+                gap:0 30px;
+
+            }
+           
+            ::ng-deep.p-selectbutton {
+                border: 1px solid #ccc8c8;
+                padding: 0;
+                gap: 0;
+                .p-button {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 56px;
+                    border:none;
+                    border-radius: 0;
+                    border-right: 1px solid #ccc8c8;
+                    font-family: var(--m-font-medium);
+                    font-size: 17px;
+                    position: relative;
+                    cursor: pointer;
+                    &.p-highlight {
+                        background-color: var(--m-primary-color)!important;
+                    }
+                    &:last-child {
+                        border: none;
+                    }
+                    &:nth-child(1),
+                    &:nth-child(2),
+                    &:nth-child(3) {
+                        background-color: #fbfae7;
+                    }
+                    &:nth-child(4),
+                    &:nth-child(5),
+                    &:nth-child(6) {
+                        background-color: #fbeeee;
+                    }
+                    &:nth-child(7),
+                    &:nth-child(8),
+                    &:nth-child(9),
+                    &:nth-child(10) {
+                        background-color: #FFE3E3;
+                    }
+                    i {
+                        position: absolute;
+                        top: 100%;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        font-size: 20px;
+                        color: var(--m-primary-color);
+                        margin-top: 5px;
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}

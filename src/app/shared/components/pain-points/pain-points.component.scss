@@ -1,0 +1,177 @@
+.m-right-inner-wrapper {
+    h4 {
+        font-family: var(--m-font-regular);
+        font-size: 20px;
+        line-height: 30px;
+        color: var(--m-text-color);
+        margin: 30px 0 15px;
+    }
+
+    .m-body-area {
+        position: relative;
+
+        img {
+            border-radius: 30px;
+            height: 503px;
+            width: 428px;
+        }
+
+        span {
+            position: absolute;
+            height: 10px;
+            width: 10px;
+            background-color: #00b2ff;
+            box-shadow: 0 0 10px var(--m-primary-color-dark);
+            border: 1px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            &.m-front,&.m-back {
+            box-shadow: 0 0 10px var(--m-primary-color-dark), 0 0 10px var(--m-primary-color-dark,90%), 0 0 15px var(--m-primary-color-dark,80%), 0 0 20px var(--m-primary-color-dark,70%), 0 0 25px var(--m-primary-color-dark,60%), 0 0 30px var(--m-primary-color-dark,50%), 0 0 35px var(--m-primary-color-dark,40%);
+            animation: blinker 2s cubic-bezier(.5, 0, 1, 1) infinite alternate;
+            display: block;
+            @keyframes blinker {  
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            }
+            &.disable {
+                cursor: no-drop;
+
+                &::before {
+                    cursor: no-drop;
+                }
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                width: 20px;
+                height: 20px;
+                cursor: pointer;
+            }
+
+            &.m-active {
+                display: block;
+                box-shadow:none;
+                animation:none;
+                background: red;
+            }
+
+            &.m-front-left-elbow {
+                left: 145px;
+                top: 189px;
+            }
+
+            &.m-front-right-elbow {
+                right: 138px;
+                top: 189px;
+            }
+
+            &.m-front-left-shoulder {
+                left: 165px;
+                top: 123px;
+            }
+
+            &.m-front-right-shoulder {
+                right: 159px;
+                top: 122px;
+            }
+
+            &.m-front-left-wrist {
+                left: 120px;
+                top: 238px;
+            }
+
+            &.m-front-right-wrist {
+                right: 113px;
+                top: 238px;
+            }
+
+            &.m-front-left-knee {
+                left: 181px;
+                top: 356px;
+            }
+
+            &.m-front-right-knee {
+                right: 173px;
+                top: 356px;
+            }
+
+            &.m-front-left-ankle {
+                left: 173px;
+                top: 447px;
+            }
+
+            &.m-front-right-ankle {
+                right: 165px;
+                top: 447px;
+            }
+
+            &.m-back-left-elbow {
+                left: 137px;
+                top: 189px;
+            }
+
+            &.m-back-right-elbow {
+                right: 131px;
+                top: 189px;
+            }
+
+            &.m-back-left-shoulder {
+                left: 165px;
+                top: 123px;
+            }
+
+            &.m-back-right-shoulder {
+                right: 164px;
+                top: 122px;
+            }
+
+            &.m-back-left-wrist {
+                left: 105px;
+                top: 248px;
+            }
+
+            &.m-back-right-wrist {
+                right: 103px;
+                top: 247px;
+            }
+
+            &.m-back-left-knee {
+                left: 175px;
+                top: 356px;
+            }
+
+            &.m-back-right-knee {
+                right: 172px;
+                top: 356px;
+            }
+
+            &.m-back-left-ankle {
+                left: 165px;
+                top: 447px;
+            }
+
+            &.m-back-right-ankle {
+                right: 161px;
+                top: 447px;
+            }
+
+            &.m-back-neck {
+                left: 211px;
+                top: 97px;
+            }
+
+            &.m-back-lower-back {
+                left: 209px;
+                top: 223px;
+            }
+        }
+    }
+}
+
+.m-hide {
+    display: none;
+}

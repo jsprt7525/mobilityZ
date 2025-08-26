@@ -1,0 +1,46 @@
+<div class="relative">
+  @if(!hideUploader){
+  <m-file-upload [maxSize]="maxFileSize" [acceptedFiles]="acceptedFormats" (onUpload)="onUploadClick($event)"
+    [buttonLabel]="'Upload Document'" [type]="'document'" class="primary-btn"
+    [styleClass]="'m-fixed-btn'"></m-file-upload>
+  }
+  @if(!hideButton){
+  <p-button type="button" class="primary-btn m-fixed-btn" routerLink="/main/profile/assessment">Take Screen 1
+  </p-button>
+  }
+
+  <p-tabView (onChange)="onTabChange($event)" [activeIndex]="activeIndex">
+    <p-tabPanel header="Documents">
+      @if (tableCols && tableData) {
+      <m-table [configs]="tableCols" [data]="tableData" (columnClick)="onDocumentClick($event)"
+        class="m-table-with-tabs"></m-table>
+      }
+    </p-tabPanel>
+    <p-tabPanel header="Screen 1">
+      <m-table [configs]="tableCols" [data]="tableData" (columnClick)="onAssessmentClick($event)"
+        class="m-table-with-tabs"></m-table>
+    </p-tabPanel>
+
+    <p-tabPanel header="Screen 2">
+      <m-table [configs]="tableCols" [data]="tableData" (columnClick)="onAssessmentClick($event)"
+        class="m-table-with-tabs"></m-table>
+    </p-tabPanel>
+    <!-- <p-tabPanel header="Past Consents">
+      <m-table [configs]="tableCols" [data]="tableData" (columnClick)="onConsentClick($event)"
+        class="m-table-with-tabs"></m-table>
+    </p-tabPanel> -->
+    <p-tabPanel header="Prescription">
+      <m-table [configs]="tableCols" [data]="tableData" (columnClick)="onClickPrescription($event)" class="m-table-with-tabs" ></m-table>
+    </p-tabPanel>
+  </p-tabView>
+</div>
+
+@if(sidebarVisible) {
+<m-questionnaire-sidebar [sidebarVisible]="sidebarVisible" [assessments]="assessments" (onHide)="sidebarVisible = false"
+  [screenType]="screenType" [notes]="notes"></m-questionnaire-sidebar>
+}
+
+<p-dialog header="Patient's Report" [modal]="true" [(visible)]="visible" [style]="{ width: '40rem' }"
+  [draggable]="false">
+  <p class="line-height-3" >{{report}}</p>
+</p-dialog>

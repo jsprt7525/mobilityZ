@@ -1,0 +1,22 @@
+iframe {
+    width: 100%;
+    height: calc(100vh - 228px);
+}
+.m-consent-form-right {
+    .m-sign-box {
+        p {
+            font-size: 18px;
+            color: var(--m-text-color);
+            margin-bottom: 10px;
+        }
+        canvas {
+            border: 2px dashed #d9d9d9;
+            max-width: 100%;
+            position: relative;
+        }
+    }
+}
+
+.disable {
+    display: none;
+}

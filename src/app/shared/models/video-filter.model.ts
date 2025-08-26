@@ -1,0 +1,56 @@
+export interface FilterSettings {
+  showShoulderAngles: boolean;
+  showElbowAngles: boolean;
+  showHipAngles: boolean;
+  showKneeAngles: boolean;
+  showAnkleAngles: boolean;
+  showFingerAngles: boolean;
+  showThumbAngles: boolean;
+  showIndexAngles: boolean;
+  showMiddleAngles: boolean;
+  showRingAngles: boolean;
+  showPinkyAngles: boolean;
+  showPoseLandmarks: boolean;
+  showPoseConnections: boolean;
+  showFaceMesh: boolean;
+  showLeftHand: boolean;
+  showRightHand: boolean;
+  showNeckAngles: boolean;
+  showBackNeckAngle: boolean;
+  showWristAngles: boolean;
+  showPalmSpreadAngles: boolean;
+  showPalmSpreadThumbIndex: boolean;
+  showPalmSpreadIndexMiddle: boolean;
+  showPalmSpreadMiddleRing: boolean;
+  showPalmSpreadRingPinky: boolean;
+  // Finger joint toggles for left hand
+  showLeftThumbMCP: boolean;
+  showLeftThumbIP: boolean;
+  showLeftIndexMCP: boolean;
+  showLeftIndexPIP: boolean;
+  showLeftIndexDIP: boolean;
+  showLeftMiddleMCP: boolean;
+  showLeftMiddlePIP: boolean;
+  showLeftMiddleDIP: boolean;
+  showLeftRingMCP: boolean;
+  showLeftRingPIP: boolean;
+  showLeftRingDIP: boolean;
+  showLeftPinkyMCP: boolean;
+  showLeftPinkyPIP: boolean;
+  showLeftPinkyDIP: boolean;
+  // Finger joint toggles for right hand
+  showRightThumbMCP: boolean;
+  showRightThumbIP: boolean;
+  showRightIndexMCP: boolean;
+  showRightIndexPIP: boolean;
+  showRightIndexDIP: boolean;
+  showRightMiddleMCP: boolean;
+  showRightMiddlePIP: boolean;
+  showRightMiddleDIP: boolean;
+  showRightRingMCP: boolean;
+  showRightRingPIP: boolean;
+  showRightRingDIP: boolean;
+  showRightPinkyMCP: boolean;
+  showRightPinkyPIP: boolean;
+  showRightPinkyDIP: boolean;
+}

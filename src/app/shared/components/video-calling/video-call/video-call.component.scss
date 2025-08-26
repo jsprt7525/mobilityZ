@@ -1,0 +1,36 @@
+::ng-deep.m-video-chat-wrapper {
+  height: 50%;
+  &.second {
+    height: calc(50% - 32px);
+    .m-chat-card {
+      height: 100%;
+    }
+  }
+  .m-community-chat {
+    .m-chat-card-inner {
+      height: calc(100% - 70px);
+    }
+  }
+  .m-notes {
+    height: calc(100% - 25px);
+    .m-notes-inner {
+      height: calc(100% - 68px) !important;
+    }
+  }
+}
+::ng-deep.m-video-chat-group {
+    .m-community-chat {
+        .m-chat-card-inner {
+          height: calc(100vh - 211px);
+        }
+    }
+    .m-notes {
+      .m-notes-inner {
+        height: calc(100vh - 209px) !important;
+      }
+    }
+}
+
+.m-video-call-container {
+  width: calc(100% - 320px);
+}

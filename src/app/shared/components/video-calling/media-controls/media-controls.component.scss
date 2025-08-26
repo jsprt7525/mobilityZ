@@ -1,0 +1,57 @@
+::ng-deep.m-video-call-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    p-button {
+      &:last-child {
+        .p-button {
+          background-color: var(--m-error-dark);
+          border-color: var(--m-error-dark);
+        }
+      }
+      &.isGesturesActivated {
+        .p-button {
+          background-color: var(--m-light-color-900);
+          border-color: var(--m-light-color-900);
+          box-shadow: 0 0 5px rgba(0,0,0,.5);
+          animation: blink-animation 1s steps(5, start) infinite;
+          -webkit-animation: blink-animation 1s steps(5, start) infinite;
+          @keyframes blink-animation {
+            to {
+              visibility: hidden;
+            }
+          }
+          @-webkit-keyframes blink-animation {
+            to {
+              visibility: hidden;
+            }
+          }
+          svg {
+            path {
+              fill:var(--m-primary-color-dark);
+            }
+          }
+        }
+      }
+    }
+    .p-button {
+      box-shadow: none!important;
+
+      svg {
+        path {
+          fill:var(--m-light-color-900);
+        }
+      }
+      .on-disabled {
+        display: none;
+      }
+  
+    }
+  }
+  

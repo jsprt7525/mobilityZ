@@ -1,0 +1,71 @@
+<div class="app-sidebar">
+  <div class="logo">
+    <p-image src="assets/images/logo-2.svg" alt="Image" width="150"></p-image>
+  </div>
+  <div class="flex justify-content-between flex-column menu-lists">
+    <ul class="list-none m-0 p-0">
+      @for(menu of menus; track $index){
+      <li (click)="isSidebarClicked()">
+        <a
+          [routerLink]="menu.routerLink || 'javascript:void(0)'"
+          [routerLinkActive]="[menu.routerLink ? 'active' : '']"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path [attr.d]="menu.svgPath" fill="black" />
+            @if(menu.svgPath1){
+            <path [attr.d]="menu.svgPath1" fill="black" />
+            }
+          </svg>
+          <span>{{ menu.Label }}</span>
+        </a>
+      </li>
+      }
+
+    </ul>
+
+    <ul  class="list-none m-0 p-0" [ngClass]="{'disableOptions' : disableOptions}">
+      <li>
+        <a routerLink="support" [routerLinkActive]="['active']">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M15.9858 6.01465H13.9858V4.01465H15.9858V6.01465ZM17.9858 7.01465H15.9858V9.01465H17.9858V7.01465ZM18.9858 9.01465H20.9858V7.01465H18.9858V9.01465ZM18.9858 4.01465H16.9858V6.01465H18.9858V4.01465ZM14.9858 7.01465H12.9858V9.01465H14.9858V7.01465ZM18.9858 10.0146H16.9858V12.0146H18.9858V10.0146ZM15.9858 10.0146H13.9858V12.0146H15.9858V10.0146ZM12.9858 4.01465H10.9858V6.01465H12.9858V4.01465ZM19.9858 15.8346V19.9846C19.9858 20.5446 19.5158 21.0146 18.9558 20.9846C16.0658 20.8146 13.3558 19.9546 10.9858 18.5846C8.25577 17.0046 5.99577 14.7446 4.41577 12.0146C3.03577 9.64465 2.18577 6.93465 2.01577 4.04465C1.98577 3.48465 2.45577 3.01465 3.01577 3.01465H7.16577C7.64577 3.01465 8.05577 3.35465 8.14577 3.81465L8.88577 7.49465C8.95577 7.82465 8.84577 8.16465 8.61577 8.39465L6.08577 10.9146C7.51577 13.4146 9.58577 15.4846 12.0858 16.9146L14.6058 14.3946C14.8458 14.1546 15.1858 14.0546 15.5058 14.1246L19.1758 14.8546C19.6458 14.9446 19.9858 15.3546 19.9858 15.8346ZM5.16577 9.00465L6.81577 7.35465L6.34577 5.01465H4.11577C4.28577 6.38465 4.64577 7.72465 5.16577 9.00465ZM17.9858 16.6546L15.6458 16.1846L13.9958 17.8346C15.2758 18.3546 16.6258 18.7046 17.9858 18.8846V16.6546ZM19.9858 4.01465V6.01465H21.9858V4.01465H19.9858ZM19.9858 12.0146H21.9858V10.0146H19.9858V12.0146ZM12.9858 10.0146H10.9858V12.0146H12.9858V10.0146Z"
+              fill="black"
+            />
+          </svg>
+          <span>Support</span>
+        </a>
+      </li>
+      @if(role != 'admin'){
+        <li>
+          <a routerLink="feedback">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4 4H20V16H5.17L4 17.17V4ZM4 2C2.9 2 2.01 2.9 2.01 4L2 22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2H4ZM6 12H14V14H6V12ZM6 9H18V11H6V9ZM6 6H18V8H6V6Z"
+                fill="black"
+              />
+            </svg>
+            <span>Feedback</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

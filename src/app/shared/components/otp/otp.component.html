@@ -1,0 +1,9 @@
+@if(config) {
+<div [formGroup]="group" class="relative m-control-{{config.key}}">
+    <label for="{{ config.key }}" class="m-input-label">{{ config.label }}</label>
+    <p-inputOtp [autofocus]="true" [integerOnly]="true" (onChange)="otpValue($event)"> </p-inputOtp>
+    <small class="p-error text-left absolute top-100 left-0 mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+        {{getError()}}
+    </small>
+</div>
+}

@@ -1,0 +1,19 @@
+<p-dialog header="Feedback" [modal]="true" [draggable]="false" [(visible)]="visible" [style]="{ width: '40rem' }" (onHide)="dialogHide()">
+        <form [formGroup]="form">
+            <div class="auth-form w-full">
+                <div class="grid mt-0">
+                    @for (config of configs; track config; let index = $index) {
+                    <div class="col-12 mb-3">
+                        <ng-container mDynamicField [group]="form" [config]="config"></ng-container>
+                    </div>
+                    }
+                </div>
+            </div>
+        </form>
+        <label for="m-file-upload" class="mb-1 flex">File Attachment</label>
+        <m-file-upload class="gray-btn" [buttonLabel]="fileUploadText" [acceptedFiles]="acceptedFormats" [maxSize]="maxFileSize"
+            (onUpload)="onFileSelect($event)" [type]="'file'"></m-file-upload>
+        <div class="flex justify-content-end">
+            <p-button label="Submit" (onClick)="onSubmit()" class="primary-btn"></p-button>
+        </div>
+    </p-dialog>

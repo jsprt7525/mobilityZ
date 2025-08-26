@@ -1,0 +1,91 @@
+<div class="m-communication">
+    <h2>Appointment Video Call</h2>
+    <div class="grid grid-nogutter">
+        <div class="col-9">
+            <div class="relative m-video-call">
+                <div class="m-duration">
+                    <p-image src="../../../../assets/images/icons/duration.svg" alt="Image" width="25"></p-image>
+                    <span>24:01:23</span>
+                </div>
+                <div class="maximize"  (click)="sidebarVisible = true" >
+                    <p-image src="../../../../assets/images/icons/maximize.svg" alt="Image" width="27"></p-image>
+                </div>
+                <p-image src="../../../../assets/images/patient-video-image.png" alt="Image" styleClass="w-full" imageClass="w-full h-25rem border-round-left-xl"></p-image>
+                <div class="flex align-items-center justify-content-center gap-3 mt-3">
+                    <p-button label="Click" [rounded]="true" class="click-btn"></p-button>
+                    <p-button label="Record" [rounded]="true" class="record-btn"></p-button>
+                    <p-button label="Stop" [rounded]="true"class="stop-btn"></p-button>
+                </div>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="relative m-video-call">
+                <p-image src="../../../../assets/images/doctor-video-image.png" alt="Image" styleClass="w-full" imageClass="w-full h-25rem border-round-right-xl"></p-image>
+            </div>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="col-8">
+            <h3 class="mb-3">Notes</h3>
+            <div class="m-notes">
+                <p>Patient need to be seen 2 twice a weak
+                   <br> use splint
+                    <br>2x Physiotherapy</p>
+
+                <textarea rows="2" class="w-full" pInputTextarea [(ngModel)]="value" placeholder="Write notes here . . ."></textarea>
+            </div>
+        </div>
+        <div class="col-4 -mt-5">
+            <h3 class="mb-3">Chats</h3>
+            <div class="m-chat-card">
+                <div class="m-message">
+                    <p-image src="../../../../assets/images/patient-profile.jpg" alt="Image" styleClass="w-full"></p-image>
+                    <div class="m-content">
+                        Good afternoon.
+                    </div>
+                </div>
+                <div class="m-message right">
+                    <div class="m-content">
+                        Good afternoon!
+                    </div>
+                </div>
+                <div class="m-message">
+                    <p-image src="../../../../assets/images/patient-profile.jpg" alt="Image" styleClass="w-full"></p-image>
+                    <div class="m-content">
+                        We will start this meeting
+                    </div>
+                </div>
+                <div class="m-message right">
+                    <div class="m-content">
+                        Yes, Let’s start this meeting
+                    </div>
+                </div>
+                <div class="relative m-send-message">
+                    <i class="pi pi-link m-left"></i>
+                    <input type="text" pInputText placeholder="Vote" />
+                    <i class="pi pi-send m-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <p-sidebar [(visible)]="sidebarVisible" [fullScreen]="true">
+            <ng-template pTemplate="header">
+                <div class="relative m-video-call">
+                    <div class="m-duration">
+                        <p-image src="../../../../assets/images/icons/duration.svg" alt="Image" width="25"></p-image>
+                        <span>24:01:23</span>
+                    </div>
+                    <p-image src="../../../../assets/images/patient-video-image.png" alt="Image" styleClass="w-full" imageClass="w-full big-image border-round-left-xl"></p-image>
+                    <div class="flex align-items-center justify-content-center gap-3 action-btn">
+                        <p-button label="Click" [rounded]="true" class="click-btn"></p-button>
+                        <p-button label="Record" [rounded]="true" class="record-btn"></p-button>
+                        <p-button label="Stop" [rounded]="true"class="stop-btn"></p-button>
+                    </div>
+                    <p-image src="../../../../assets/images/doctor-video-image.png" alt="Image" class="small-image" styleClass="w-full" imageClass="w-full border-round-xl"></p-image>
+                </div>
+            </ng-template>
+        </p-sidebar>
+</div>
+
+

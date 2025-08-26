@@ -1,0 +1,55 @@
+<div class="m-chat-card">
+    <div class="m-chat-card-inner" #myScrollContainer (scroll)="onScroll()">
+        <div *ngFor="let message of messages">
+            <!-- Receiver messages -->
+            @if(message.senderId != senderId) {
+            <div class="m-message">
+                <img class="m-user-pic" [src]="message.profile ? message.profile : 'assets/images/patient-profile.jpg'" alt="" />
+                <ng-container *ngTemplateOutlet="chatMessages; context: { message: message }"></ng-container>
+            </div> 
+            }
+            <!-- Sender messages -->
+             @if(message.senderId == senderId) {
+            <div class="m-message right">
+                <ng-container *ngTemplateOutlet="chatMessages; context: { message: message }"></ng-container>
+            </div>
+            }
+        </div>
+        <div *ngIf="typing" class="m-typing">Typing . . . </div>
+
+    </div>
+
+    <div class="relative m-send-message">
+        <i class="pi pi-link m-left"></i>
+        <m-file-upload id="profileImg" [maxSize]="maxFileSize" [acceptedFiles]="acceptedFormats"
+            (onUpload)="onUpload($event)" [type]="'questionnaire'" [class]="'m-edit-icon'"
+            [icon]="'pi pi-paperclip'"></m-file-upload>
+
+        <!-- send message -->
+        <input #messageField type="text" (input)="onTyping()" placeholder="Message" />
+        <i (click)="doSendMessage()" class="pi pi-send m-right"></i>
+
+    </div>
+</div>
+
+<!-- Message container -->
+<ng-template #chatMessages let-message="message">
+    <div class="m-content-wrapper">
+        <div class="m-content">
+            @if(message.senderId != senderId) {
+                <h6 class="text-sm font-normal mb-1">{{message?.name | titlecase}}</h6>
+            }
+            @if(message.fileType === 'text'){
+               <div class="text-left m-message-content">{{ message.message }}</div>
+            } 
+            @else if(message.fileType === 'image'){
+            <p-image imageClass="m-upload-img" [preview]="true" src="{{ message.message }}" alt="''" />
+            } 
+            @else{
+            <img src="assets/images/icons/view-file.png" (click)="viewFile(message.message)" class="m-document-view"
+                alt="" />
+            }
+        </div>
+        <p>{{ message?.createdAt }}</p>
+    </div>
+</ng-template>

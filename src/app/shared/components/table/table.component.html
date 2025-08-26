@@ -1,0 +1,99 @@
+<p-table
+  styleClass="p-datatable-sm m-appointment-table"
+  [columns]="configs"
+  [value]="data"
+  [virtualScrollItemSize]="40"
+  [virtualScroll]="true"
+  [paginator]="paginator"
+  [rows]="paginatorOptions ? paginatorOptions.rowsPerPage : undefined"
+  [showCurrentPageReport]="
+    paginatorOptions ? paginatorOptions.showTemplateMessage : undefined
+  "
+  [currentPageReportTemplate]="
+    paginatorOptions ? paginatorOptions.templateMessage || '' : ''
+  "
+  [rowsPerPageOptions]="
+    paginatorOptions ? paginatorOptions.rowsPerPageOptions : undefined
+  "
+  (onSort)="onSort($event)"
+  (onPage)="pageChange($event)"
+>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      @for (col of columns; track $index) {
+      <th
+        [pSortableColumn]="col.sort ? col.dataKey : false"
+        [ngClass]="{ 'text-center last-col': col.actions }"
+      >
+        {{ col.header }}
+        @if (col.sort) {
+        <p-sortIcon [field]="col.dataKey"></p-sortIcon>
+        } @if (col.filter) {
+        <p-columnFilter
+          type="text"
+          [field]="col.dataKey"
+          display="menu"
+          [showAddButton]="false"
+          [showMatchModes]="false"
+          [hideOnClear]="true"
+          [showOperator]="false"
+          matchMode="equals"
+        ></p-columnFilter>
+        }
+      </th>
+      }
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-rowData let-columns="columns">
+    <tr (click)="onRowClick(rowData)">
+      @for (col of columns; track $index) {
+      <td [ngClass]="{ 'text-center last-col py-0': col.actions }">
+
+        @if(rowData[col.dataKey] && !col.type){
+        <span>
+          {{ rowData[col.dataKey] }}
+        </span>
+        }
+        @else if(rowData[col.dataKey] && col.type === 'link'  ){
+          <span [ngClass]="{ 'disabled-link': col.dataKey !== 'name' && rowData?.AppointmentStatus === 'Completed' }" class="cursor-pointer" (click)="onColumnClick(rowData,{type :col.type ,dataKey : col.dataKey })">{{rowData[col.dataKey]}}</span>
+        }
+        @else if (!rowData[col.dataKey] && !col.actions && col.type != 'image') {
+          <div class="pl-2">
+            {{ "--" }}
+          </div>
+        }
+
+        @else if (!col.actions && col.type === 'image') {
+        <div class="pl-2">
+            <p-image [src]="rowData[col.dataKey] || 'assets/images/healthcare-1.png'" alt="Image" width="32" imageClass="w-2rem h-2rem border-circle	object-cover"></p-image>
+        </div>
+        }
+
+         @else{ @for (action of col.actions; track $index) {
+        <button
+          pButton
+          [pTooltip]="action.tooltip || ''"
+          tooltipPosition="bottom"
+          tooltipStyleClass="text-xs"
+          [icon]="action.icon"
+          [rounded]="true"
+          [disabled]="rowData?.refund === 'Completed'"
+          [text]="true"
+          [ngClass]="action.type === 'surgery' && !rowData.surgery ? 'm-table-action-icon m-record-action m-disabled-action' : ''||'m-table-action-icon p-0'"
+          [class]="action.class ? action.class : 'text-red-500'"
+          (click)="onColumnClick(rowData, { type : action.type})"
+        ></button>
+        } }
+      </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage" let-columns>
+    <tr>
+      <td [attr.colspan]="columns?.length">
+        <div class="text-center">No records found.</div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

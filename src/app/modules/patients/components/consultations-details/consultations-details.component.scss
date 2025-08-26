@@ -1,0 +1,9 @@
+.m-notes-content {
+    background-color: var(--m-light-color);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    &:last-child {
+        margin-bottom: 0;
+    }
+}

@@ -1,0 +1,7 @@
+@if(doctorInfo){
+    <m-user-details [profileInfo]="doctorInfo" [appointmentId]="appointmentId" (onClick)="openBookAppointmentModal($event)"></m-user-details>
+}
+@if(getDoctorReview){
+    <m-review [getDoctorReview]="getDoctorReview" [sidebarVisible]="sidebarVisible" (onHide)="sidebarVisible = false"></m-review>
+}
+

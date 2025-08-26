@@ -1,0 +1,9 @@
+@if (tableCols && !documentData) {
+    <m-table [configs]="tableCols" class="m-table-without-tabs" [data]="tableData" (columnClick)="onColumnClick($event)"></m-table>
+}
+
+@if(documentData){
+    <ng-container>
+        <m-patient-documents [documentData]='documentData' (hideTable)="hideTable()" ></m-patient-documents>
+    </ng-container>
+}

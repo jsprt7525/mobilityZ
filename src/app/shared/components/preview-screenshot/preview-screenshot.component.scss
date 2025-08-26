@@ -1,0 +1,13 @@
+img {
+    height: 100%;
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.m-red-btn {
+    ::ng-deep.p-button {
+        background-color: var(--m-error-dark);
+        border-color: var(--m-error-dark);
+    }
+}

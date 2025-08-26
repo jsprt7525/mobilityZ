@@ -1,0 +1,11 @@
+@if(config) {
+<span class="p-float-label m-control-{{config.key}}">
+
+    <!-- <p-autoComplete [formControl]="control" [suggestions]="filteredCountries" (completeMethod)="filterCountry($event)" field="name">
+            </p-autoComplete> -->
+    <!-- <label for="{{ config.key }}">{{ config.label }}</label> -->
+    <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+        {{getError()}}
+    </small>
+</span>
+}

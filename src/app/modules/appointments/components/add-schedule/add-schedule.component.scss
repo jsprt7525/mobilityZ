@@ -1,0 +1,17 @@
+::ng-deep.custom-radio-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    label {
+        width: 100%;
+        margin: 0;
+    }
+}
+.grid {
+    .m-appointment-list {
+        &:nth-child(3) {
+            width: 100%;
+        }
+    }
+}

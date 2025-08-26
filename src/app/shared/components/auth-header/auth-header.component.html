@@ -1,0 +1,16 @@
+<header class="landing-page-header">
+    <div class="container flex align-items-center justify-content-between ">
+        <a href="/auth/login">
+            <p-image src="assets/images/logo.svg" alt="Image" width="177"></p-image>
+        </a>
+        <div class="flex align-items-center header-right">
+            <div class="card">
+                <p-menubar [model]="items"></p-menubar>
+            </div>
+            @if(!environment?.isAdminEnv) {
+                <p-button label="Sign Up" class="primary-btn" routerLink="signup"></p-button>
+            }
+            <!-- <p-image src="assets/images/icons/ham-burger.svg" alt="Image" width="28" class="cursor-pointer"></p-image> -->
+        </div>
+    </div>
+</header>

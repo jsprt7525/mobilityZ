@@ -1,0 +1,11 @@
+<div id="local-video-container">
+    <div #localVideo id="local-video"></div>
+      <m-app-media-controls></m-app-media-controls>
+    @if(!_agora.isRemoteUserConnected) {
+      <div class="m-user-image-wrapper m-user-not-connect">
+        <div class="m-user-image-inner">
+            <div class="m-user-name">{{nameInitials}}</div>
+        </div>
+      </div>
+    }
+</div>

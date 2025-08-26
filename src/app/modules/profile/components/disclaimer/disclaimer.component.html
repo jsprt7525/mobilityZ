@@ -1,0 +1,11 @@
+<div class="disclaimer">
+    <div class="disclaimer-box">
+        <p>If there's an emergency, dial 911. Our evaluation system is for information purposes only and provides an approximate assessment of your condition. It's not a substitute for professional medical guidance or a definitive diagnosis. Instead, seek medical advice from a professional. Our evaluation system is for research and development purposes only, and should not be used as a definitive diagnosis.</p>
+        @for (config of configs; track $index) {
+        <ng-container mDynamicField [group]="form" [config]="config" (onChange)="onFormChange($event)"></ng-container>
+        }
+        <div class="flex justify-content-end gap-3 align-items-center">
+            <p-button label="Submit" [disabled]="!form.valid" (click)="disclaimerConsent()" class="primary-btn"></p-button>
+        </div>
+    </div>
+</div>

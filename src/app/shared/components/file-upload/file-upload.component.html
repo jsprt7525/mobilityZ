@@ -1,0 +1,12 @@
+<p-fileUpload
+#fileUpload
+  mode="basic"
+  [accept]="acceptedFiles"
+  [maxFileSize]="maxSize"
+  [chooseLabel]="buttonLabel"
+  [auto]="true"
+  [class]="class"
+  [styleClass]="styleClass"
+  [chooseIcon]="icon"
+  (onSelect)="onFileSelect($event)"
+></p-fileUpload>

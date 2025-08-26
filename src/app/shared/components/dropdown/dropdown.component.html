@@ -1,0 +1,10 @@
+@if(config) {
+<div class="relative m-control-{{config.key}}">
+  <label for="{{ config.key }}" class="m-input-label">{{ config.label }}</label>
+  <p-dropdown [formControl]="control" [options]="config.options" optionValue="value" appendTo="body" optionLabel="name" [placeholder]="config.placeholder || 'Select an Option'"
+    (onChange)="onChange($event)" id="{{ config.dataKey }}"></p-dropdown>
+  <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+    {{getError()}}
+  </small>
+</div>
+}

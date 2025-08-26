@@ -1,0 +1,165 @@
+<div class="m-profile-detail-view">
+  
+  @if(userDetails) {
+  <div class="grid">
+    <div class="col-fixed m-left-wrapper">
+      <div class="relative m-profile-image">
+        @if(profilePic){
+        <p-image
+          [src]="profilePic"
+          alt="Image"
+          width="150"></p-image>
+        }
+        @else{
+        <p class="m-name flex align-items-center justify-content-center">{{nameInitials}}</p>
+        }
+        <m-file-upload
+          id="profileImg"
+          [maxSize]="maxFileSize"
+          [acceptedFiles]="acceptedFormats"
+          (onUpload)="uploadProfilePic($event)"
+          [type]="'profilePic'"
+          [class]="'m-edit-icon'"
+          [icon]="'pi pi-pencil'"></m-file-upload>
+      </div>
+      <p class="name">
+        {{ userDetails?.first_name | capitalcase }}
+        {{ userDetails?.last_name | capitalcase }}
+      </p>
+      <p class="text-sm m-mail">{{ userDetails.email }}</p>
+    </div>
+    <div class="col m-right-wrapper xl:pl-8 pl-4">
+      <div class="grid">
+        <div class="col-12 text-right">
+          <div class="flex mb-3 align-items-center justify-content-end">
+            @if(userPatient) {
+            <p-button
+              type="button"
+              class="primary-btn mx-3"
+              routerLink="/main/profile/assessment">Screen 1</p-button>
+            } 
+            @if(userData.new_login || isAdmin){
+            <p-button
+              type="button"
+              class="primary-btn"
+              (click)="openEditProfileModal()"
+              icon="pi pi-user-edit"
+              label="Edit"></p-button>
+            }
+          </div>
+        </div>
+        @if(role == 'admin'){
+          <div class="xl:col-6 col-12 pb-3">
+            <p class="uppercase text-xs">First Name</p>
+            <h3>{{ (userDetails?.first_name | capitalcase) || "--" }}</h3>
+          </div>
+          <div class="xl:col-6 col-12 pb-3">
+            <p class="uppercase text-xs">Last Name</p>
+            <h3>{{ (userDetails?.last_name | capitalcase) || "--" }}</h3>
+          </div>
+          <div class="xl:col-6 col-12 pb-3">
+            <p class="uppercase text-xs">Phone Number</p>
+            <h3>{{ (userDetails?.phone_number | phone) || "--" }}</h3>
+          </div>
+          <div class="xl:col-6 col-12 pb-3">
+            <p class="uppercase text-xs">Email</p>
+            <h3>{{ userDetails?.email || "--" }}</h3>
+          </div>
+        }
+       @else{
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">First Name</p>
+          <h3>{{ (userDetails?.first_name | capitalcase) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Last Name</p>
+          <h3>{{ (userDetails?.last_name | capitalcase) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Phone Number</p>
+          <h3>{{ (userDetails?.phone_number | phone) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Email</p>
+          <h3>{{ userDetails?.email || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Gender</p>
+          <h3>{{ _commonService.fetchGender(userDetails?.gender) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="userPatient">
+          <p class="uppercase text-xs">DOB</p>
+          <h3>{{ userDetails?.dob || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Address Line</p>
+          <h3>{{ userDetails?.address || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">City</p>
+          <h3>{{ ( userDetails?.city | titlecase ) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">State</p>
+          <h3>{{ ( userDetails?.state | titlecase ) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Zip Code</p>
+          <h3>{{ userDetails?.zip || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Country</p>
+          <h3>{{ userDetails?.country || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">Language</p>
+          <h3>{{ (userDetails?.language | titlecase) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="userPatient">
+          <p class="uppercase text-xs">Height(ft/inches)</p>
+          <h3>{{ userDetails?.height || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="userPatient">
+          <p class="uppercase text-xs">Weight(lbs)</p>
+          <h3>{{ userDetails?.weight || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Care Method</p>
+          <h3>{{ ( userDetails?.care_method | titlecase) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Speciality</p>
+          <h3>{{ ( userDetails?.speciality | titlecase ) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Education</p>
+          <h3>{{ ( userDetails?.education | titlecase ) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Affiliated Hospital</p>
+          <h3>{{ (userDetails?.affilated_hospital | titlecase)  || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Education Training</p>
+          <h3>{{ ( userDetails?.education_training | titlecase ) || "--" }}</h3>
+        </div>
+        <div class="xl:col-6 col-12 pb-3" *ngIf="!userPatient">
+          <p class="uppercase text-xs">Network Insurance</p>
+          <h3>{{ ( userDetails?.network_insurance | titlecase ) || "--" }}</h3>
+        </div>
+       }
+      </div>
+    </div>
+  </div>
+  }
+</div>
+<!-- Edit Profile SideBar -->
+
+@if(userDetails){
+  <m-edit-profile
+    [sidebarVisible]="sidebarVisible"
+    [userDetails]="userDetails"
+    (onHide)="sidebarVisible = false"
+    (onEditData)="updateUserData($event)">
+  </m-edit-profile>
+}

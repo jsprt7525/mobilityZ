@@ -1,0 +1,47 @@
+<!-- <p-fileUpload #fileUploader name="file" [accept]="acceptedFiles" [customUpload]="true"
+    [uploadLabel]="buttonLabels.upload | translate" [chooseLabel]="buttonLabels.choose | translate"
+    [cancelLabel]="buttonLabels.cancel | translate" (uploadHandler)="onUploadClick($event,fileUploader)"
+    [multiple]="multipleFiles" [fileLimit]="fileLimit" [maxFileSize]="maxSize" (onSelect)="onFileSelect(fileUploader)"
+    (onClear)="clearAll(fileUploader)"
+    invalidFileTypeMessageSummary="{{'task.dragDropBox.messages.error.invalidTitle'|translate}}"
+    invalidFileTypeMessageDetail=" {{'task.dragDropBox.messages.error.invalidType'|translate}}"
+    invalidFileSizeMessageSummary="{{'task.dragDropBox.messages.error.invalidTitle'|translate}}"
+    invalidFileSizeMessageDetail="{{'task.dragDropBox.messages.error.invalidSize'|translate}}"
+    invalidFileLimitMessageSummary="{{'task.dragDropBox.messages.error.invalidTitle'|translate}}"
+    invalidFileLimitMessageDetail="{{'task.dragDropBox.messages.error.invalidFileLimit'|translate:{limit:fileLimit} }}">
+
+    <ng-template pTemplate="file" let-file let-index="index">
+        <ng-container *ngIf="file.type.split('/')[0] == 'image'">
+            <div class="file-uploader-wrapper border-top-none">
+                <span class="flex dynamicImg"><img [src]="getImageURL(file) | safe" alt="image"></span>
+                <div class="file-extension">
+                    <span class="upload-file-name">{{file.name}}</span>
+
+                </div>
+                <span class="upload-file-size  manage-uploader">{{formatBytes(file.size)}}</span>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="file.type.split('/')[0] != 'image'">
+             *ngIf="file.type.split('/')[0] != 'image'" -->
+            <!-- <div class="fileUploaderWrapper">
+                    <span class="pi pi-file"></span>
+                    <span class="upload-file-name flex">{{file.name}}</span>
+                    <span class="upload-file-size flex">{{formatBytes(file.size)}}</span>
+                </div> -->
+
+            <!-- <list-item [data]="file" [buttons]="'view,close'" [group]="form" [config]="fileTypeConfigs[index]"
+                (onButtonClick)="onActionClick($event, index, fileUploader)"></list-item>
+        </ng-container>
+
+
+    </ng-template> -->
+
+    <!-- <ng-template pTemplate="content">
+        <div class="upload-document">
+            <i class="pi pi-cloud-upload"></i>
+            <h3>{{ 'task.dragDropBox.title' | translate }}</h3>
+            <p>{{ 'task.dragDropBox.dropHere' | translate }}</p>
+            <span>{{ 'task.dragDropBox.fileTypeDescription' | translate }}</span>
+        </div>
+    </ng-template>
+</p-fileUpload> -->

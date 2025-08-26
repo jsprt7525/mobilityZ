@@ -1,0 +1,63 @@
+<p-sidebar [(visible)]="sidebarVisible" (onHide)="onHideSidebar()" position="right" [dismissible]="false">
+  @if(screenType=='Screen 1'){
+    <ng-template pTemplate="header">
+      <div class="flex align-items-center justify-content-between w-11">
+        <h3>Screen 1</h3>
+        <i class="pi pi-download cursor-pointer w-2rem h-2rem border-circle hover:surface-100 flex align-items-center justify-content-center" (click)="convertToPdf()"></i>
+      </div>
+    </ng-template>
+  
+    <div class="mt-5" id="contentToConvert" #contentToConvert>
+    @for (assessment of assessmentInfo; track $index) {
+    <h3 class="question-heading text-base mb-2">{{ 1 + ". " + 'When Hurt' }}</h3>
+    <h4 class="text-md pl-4 text-color-secondary">{{ assessment.when_hurt }}</h4>
+  
+    <h3 class="question-heading text-base mb-2">{{ 2 + ". " + 'How Hurt' }}</h3>
+    <h4 class="text-md pl-4 text-color-secondary">{{ assessment.how_hurt }}</h4>
+  
+    @if(assessment.pain_category_names.length){
+      <h3 class="question-heading text-base mb-2">{{ 3 + ". " + 'Pain Area' }}</h3>
+      @for(area of assessment.pain_category_names; track $index){ 
+        <h4 class="text-md pl-4 mb-1 text-color-secondary">{{ area }}</h4>
+        }
+    }
+  }
+  
+    @for (question of questions; track $index) {
+    <h3 class="question-heading text-base mb-2">{{ $index + 4 + ". " + question.question }}.</h3>
+  
+    @if(question.type === 'text'){
+    <h4 class="text-md pl-4 text-color-secondary">{{ question.response }}</h4>
+    }
+  
+    @else if(question.type === 'image'){
+    <p-image [src]="question.response" alt="Image" imageClass="max-w-full ml-4"></p-image>
+    }
+
+    @if((question.type === 'checkbox' || question.type === 'radio') && !question?.answer.length){
+      <h4 class="text-md pl-4 text-color-secondary">{{ question.response }}</h4>
+      }
+  
+    @else {
+    @for(option of question.answer; track $index){
+    <h4 class="text-md pl-4 mb-1 text-color-secondary">{{ option.answer }}</h4>
+    }
+    }
+    }
+  </div>
+  }
+ @else {
+  <h3 class="m-text-semibold mb-3">Notes</h3>
+  <div class="card">
+    <div class="flex align-items-center justify-content-between mb-3">
+      <p class="text-xs text-600">Posted By <span class="m-text-semibold">{{notes?.posted_by}}</span></p>
+      <p class="text-xs text-600">Created At <span class="m-text-semibold">{{notes.created_at}}</span></p>
+    </div>
+    <div class="m-notes-content card shadow-1 p-3 border-round-xl">
+      @for (note of notes.notes; track $index){
+        <p class="line-height-3  mb-3">{{ note }}</p>
+      }
+      </div>
+  </div> 
+}
+</p-sidebar>

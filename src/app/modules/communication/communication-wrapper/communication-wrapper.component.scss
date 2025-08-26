@@ -1,0 +1,202 @@
+.m-communication {
+    h3 {
+        font-size: 22px;
+        font-family: var(--m-font-bold);
+    }
+    .m-video-call {
+        ::ng-deep.p-image {
+            img {
+                object-fit: cover;
+            }
+        }
+        .m-duration {
+            background-color: rgba(15, 14, 14, 30%);
+            color: #fff;
+            padding: 10px 20px 10px 7px;
+            border-radius: 50px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .maximize {
+            position: absolute;
+            top: 23px;
+            right: 60px;
+            background-color: rgba(0, 0, 0, 30%);
+            height: 57px;
+            width: 57px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .click-btn {
+            ::ng-deep.p-button {
+                background-color: #d2d2d2;
+                color: #323232;
+                font-size: 16px;
+                font-family: var(--m-font-semibold);
+                padding: 8px 29px;
+                border: none;
+                &:focus {
+                    box-shadow:
+                        0 0 0 2px #ffffff,
+                        0 0 0 4px #d2d2d2,
+                        0 1px 2px 0 rgb(0, 0, 0);
+                }
+            }
+        }
+        .record-btn {
+            ::ng-deep.p-button {
+                background-color: #ffe0bb;
+                color: #323232;
+                font-size: 16px;
+                font-family: var(--m-font-semibold);
+                padding: 8px 29px;
+                border: none;
+                &:focus {
+                    box-shadow:
+                        0 0 0 2px #ffffff,
+                        0 0 0 4px #ffe0bb,
+                        0 1px 2px 0 rgb(0, 0, 0);
+                }
+            }
+        }
+        .stop-btn {
+            ::ng-deep.p-button {
+                background-color: #ffc2c2;
+                color: #323232;
+                font-size: 16px;
+                font-family: var(--m-font-semibold);
+                padding: 8px 29px;
+                border: none;
+                &:focus {
+                    box-shadow:
+                        0 0 0 2px #ffffff,
+                        0 0 0 4px #ffc2c2,
+                        0 1px 2px 0 rgb(0, 0, 0);
+                }
+            }
+        }
+    }
+    ::ng-deep.p-sidebar {
+        .p-sidebar-close {
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        .p-image {
+            img.big-image {
+                height: calc(100vh - 41px);
+                width: 100%;
+            }
+        }
+        .m-video-call {
+            border-radius: 40px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .action-btn {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 30%);
+            backdrop-filter: blur(5px);
+            padding: 20px 0;
+        }
+        .small-image {
+            position: absolute;
+            top: 0;
+            right: 0;
+            img {
+                height: 200px;
+                width: 200px;
+                object-fit: cover;
+            }
+        }
+    }
+    .m-chat-card {
+        background-color: #e3e3e3;
+        padding: 20px;
+        border-radius: 15px;
+        .m-message {
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: start;
+            gap: 10px;
+            width: 100%;
+            padding-right: 10%;
+            margin-bottom: 15px;
+            &.right {
+             justify-content: flex-end;
+             padding-right: 0;
+             padding-left: 10%;
+             .m-content {
+                max-width: 100%;
+                border-radius: 20px 15px 0 20px;
+             }
+            }
+            ::ng-deep.p-image {
+                img {
+                    height: 40px;
+                    width: 40px;
+                    object-fit: cover;
+                    border-radius: 50%;
+                }
+            }
+            .m-content {
+                font-size: 12px;
+                background-color: #fff;
+                border-radius: 15px 20px 20px 0px;
+                padding: 10px;
+                max-width: calc(100% - 45px);
+            }
+        }
+        .m-send-message {
+            .p-inputtext {
+                border-radius: 50px;
+                width: 100%;
+                padding-left: 45px;
+                padding-right: 50px;
+            }
+            i {
+                position: absolute;
+                top: 12px;
+                cursor: pointer;
+                &.m-left {
+                    font-size: 24px;
+                    left: 12px;
+                }
+                &.m-right {
+                    background-color: var(--m-primary-color);
+                    right: 5px;
+                    height: 40px;
+                    width: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    bottom: 4px;
+                    top: initial;
+                    color: var(--m-primary-color-dark);
+                }
+            }
+        }
+    }
+    .m-notes {
+        box-shadow: 0px 0px 12px 0px #6DE5F2;
+        max-width: 50%;
+        padding: 15px;
+        border-radius: 15px;
+        p {
+            font-family: var(--m-font-semibold);
+            margin-bottom: 15px;
+        }
+    }
+}

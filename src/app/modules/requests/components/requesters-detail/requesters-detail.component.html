@@ -1,0 +1,4 @@
+@if(requestersInfo){
+<m-user-details [profileInfo]="requestersInfo" (onClick)="approveRequest($event)"
+  (onClick)="rejectRequest($event)"></m-user-details>
+}

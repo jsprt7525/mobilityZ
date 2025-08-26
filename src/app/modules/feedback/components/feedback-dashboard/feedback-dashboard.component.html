@@ -1,0 +1,3 @@
+@if(role != 'admin' && visible){
+<m-feedback-form [visible]="visible" (submit)="onSubmit($event)" (hideDialog)="hideFeedbackDialog()"></m-feedback-form>
+}

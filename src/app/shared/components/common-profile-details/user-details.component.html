@@ -1,0 +1,131 @@
+<div class="m-profile-detail-view">
+  @if(profileInfo) {
+  <div class="grid">
+    <div [class]="
+        isProfileRole === 'patient' ||
+        isProfileRole === 'doctor' ||
+        profileInfo.type
+          ? 'col-fixed m-left-wrapper m-with-action'
+          : 'col-fixed m-left-wrapper'
+      ">
+      <div>
+        <div class="relative m-profile-image">
+          @if(profileInfo.profile_pic){
+          <p-image [src]="profileInfo.profile_pic" alt="Image" width="150"></p-image>
+          } @else{
+          <p class="m-name flex align-items-center justify-content-center"> 
+            {{ profileInfo.nameInitials }}
+          </p>
+          }
+        </div>
+        <p class="name">
+          {{ profileInfo?.first_name | titlecase }} {{ profileInfo?.last_name | titlecase }}
+        </p>
+        <p class="text-sm m-mail">{{ profileInfo?.email || "--" }}</p>
+
+        @if(role=='patient'){
+          <ngx-stars [readonly]="true" [initialStars]="profileInfo.rating" [customSize]="'30px'" [color]="'#00ffee'" id="Rating"></ngx-stars>
+        }
+        @if(role=='patient' && profileInfo.rating > 0){
+          <p-button [link]="true" styleClass="m-primary-color text-center flex align-items-center gap-2 pl-0 mb-3 w-auto shadow-none "  (click)="onClickAction('review')">Reviews</p-button>
+        }
+
+        <!-- Appointment book button only visible for patient -->
+        @if (role === 'patient') {
+        <p-button type="button" class="primary-btn" (click)="onClickAction('book-appointment')">Book
+          Appointment</p-button>
+        } 
+        @if(role != 'admin' && isApprovedAppointment) {
+        <p-button type="button" class="primary-btn mz-message-btn" (click)="openChatSidebar()">Message</p-button>
+        }
+      </div>
+      <div>
+        <!-- Approve/reject buttons only visible on admin side for requester doctors -->
+        @if (role == 'admin' && !profileInfo.verified) {
+        <p-button (click)="onClickAction('reject')" class="delete-btn" styleClass="w-full mb-3">Reject</p-button>
+        <p-button (click)="onClickAction('approve')" class="primary-light-btn" styleClass="w-full">Approve</p-button>
+        }
+        <!-- Active/inactive buttons only visible on admin side for patients and doctors -->
+        @if(role == 'admin' && (isProfileRole === 'patient' || isProfileRole ===
+        'doctor')){
+        <p-selectButton [options]="stateOptions" [(ngModel)]="value" optionLabel="label" [allowEmpty]="false"
+          optionValue="value" (onOptionClick)="onClickAction('suspend', value)" />
+        }
+      </div>
+    </div>
+    <div class="col m-right-wrapper xl:pl-8 pl-4">
+      <div class="grid">
+        <div class="col-12 text-right">
+          <div class="relative flex align-items-center gap-2 justify-content-end">
+            <!-- action menu -->
+            @if((this.role == 'admin' || this.role == 'doctor') &&
+            (isProfileRole === 'patient' || isProfileRole === 'doctor')){
+              @if(items.length > 1){
+                <p-menu #menu [model]="items" [popup]="true" />
+                <p-button type="button" class="primary-btn" icon="pi pi-angle-down" label="Actions" iconPos="right"
+                (click)="menu.toggle($event)"></p-button>
+              } @else{
+                <p-button type="button" class="primary-btn edit_button" (click)="openEditProfileModal()"
+                icon="pi pi-user-edit" label="Edit"></p-button>
+              } }
+              <!-- Back button -->
+            <p-button type="button" class="primary-btn" icon="pi pi-arrow-left" label="Back"
+            (onClick)="onBack()"></p-button>
+            </div>            
+        </div>
+        <!-- Sidebar ends -->
+        <div class="col-12 pb-3">
+          <h4>Personal Details</h4>
+        </div>
+        @for(key of commonKeys; track $index) {
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">
+            {{ commonLabels[key] || patientLabels[key] }}
+          </p>
+
+          <h3>
+            @if (commonLabels[key] == 'Gender') {
+            {{ _commonService.fetchGender(profileInfo[key]) || "--" }}
+            } @else{
+            {{ profileInfo[key] || "--" }}
+            }
+          </h3>
+        </div>
+        } @if(this.isProfileRole != 'patient'){ @for(key of doctorKeys; track
+        $index) {
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">{{ doctorLabels[key] }}</p>
+          <h3>{{ profileInfo[key] || "--" }}</h3>
+        </div>
+        }
+        <div class="col-12 pb-3">
+          <h4>Affiliated Hospital Details</h4>
+        </div>
+        @for(key of affiliatedKeys; track $index) {
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">{{ affiliatedLabels[key] }}</p>
+          <h3>{{ profileInfo[key] || "--" }}</h3>
+        </div>
+        } } @if(profileInfo?.type === 'employer'){
+        <div class="col-12 pb-3">
+          <h4>Contact Physician Details</h4>
+        </div>
+        @for(key of physicianKeys; track $index) {
+        <div class="xl:col-6 col-12 pb-3">
+          <p class="uppercase text-xs">{{ physicianLabels[key] }}</p>
+          <h3>{{ profileInfo[key] || "--" }}</h3>
+        </div>
+        } }
+      </div>
+    </div>
+  </div>
+  }
+</div>
+
+@if(profileInfo && (isProfileRole === 'patient' || isProfileRole === 'doctor')){
+<m-edit-profile [sidebarVisible]="sidebarVisible" [userDetails]="editProfileDetails" (onHide)="sidebarVisible = false">
+</m-edit-profile>
+} @if(isChatEnabled) {
+<m-chat-container [isChatEnabled]="isChatEnabled" [receiverId]="profileInfo.id" [appointmentId]="appointmentId"
+  (onHide)="isChatEnabled = false"></m-chat-container>
+}

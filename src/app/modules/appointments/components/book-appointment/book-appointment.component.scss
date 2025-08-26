@@ -1,0 +1,27 @@
+::ng-deep {
+    .p-datepicker{
+        table {
+            td {
+                padding: 5px;
+                span {
+                    &.p-highlight {
+                        span {
+                            color: var(--m-light-color) !important;
+                            background-color: var(--m-primary-color-dark)!important;
+                        }
+                    }
+                    span {
+                        height: 100%;
+                        width: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                }
+            }
+        }
+    } 
+    .p-calendar {
+        width: 100%;
+    }
+}

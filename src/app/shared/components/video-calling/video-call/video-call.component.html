@@ -1,0 +1,26 @@
+<main id="app-container" class="m-video-call-wrapper">
+    <div class="relative m-video-call-container">
+        @if(userData?.role !== 30000 && timerSeconds !== 0) {
+        <div class="m-video-call-time">{{ formatTimer(timerSeconds) }}</div>
+        }
+        <m-app-remote-stream [aptId]="aptId" #remoteStreamsContainer></m-app-remote-stream>
+        <m-app-local-stream (leaveChannel)="handleLeaveChannel()"></m-app-local-stream>
+    </div>
+    @if(_agora.isRemoteUserConnected) {
+    <div class="m-notes-chat-wrapper">
+            @if(userData?.role == 30010 || userData?.role === 30000 ){
+                <div [ngClass]="{'m-video-chat-group': userData.role == 30000, 'm-video-chat-wrapper': userData.role == 30010}">
+                    <h3 class="m-text-semibold mb-2">Notes</h3>
+                    <m-notes [aptId]="aptId"></m-notes>
+                </div>
+            }
+            @if(userData?.role !== 30000){
+                <h3 class="m-text-semibold my-2">Chat</h3>
+                <div [ngClass]="userData.role == 30010 ? 'm-video-chat-wrapper second' : 'm-video-chat-group'">
+                <m-chat-container [isChatEnabled]="false" [receiverId]="receiverId"
+                    [appointmentId]="aptId"></m-chat-container>
+                </div>
+            }
+    </div>
+    }
+</main>

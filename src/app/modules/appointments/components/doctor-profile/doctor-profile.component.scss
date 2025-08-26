@@ -1,0 +1,23 @@
+/* time-slot-slider.component.css */
+.time-slot-slider-container {
+    width: 200px;
+    margin: auto;
+    text-align: center;
+  }
+  
+  .time-slots {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .time-slot {
+    padding: 10px;
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  
+.time-slot.selected {
+    background-color: lightblue;
+}
+  

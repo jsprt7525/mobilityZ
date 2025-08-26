@@ -1,0 +1,20 @@
+<div id="remote-user-{{uid}}-container" class="remote-video-container">
+  <p class="m-remote-user-name">{{remoteUserData?.user_name}}</p>
+    <div #remoteVideo id="remote-user-{{uid}}-video" class="remote-video"></div>
+    
+    @if(showSpinner) {
+      <div class="m-loader-wrapper">
+        <div  class="m-progress-spinner">
+          <div  class="m-progress-spinner-circle"></div>
+        </div>
+      </div>
+    }
+
+    @if(showDummyImage) {
+      <div class="m-user-image-wrapper">
+        <div class="m-user-image-inner">
+            <div class="m-user-name">{{nameInitials}}</div>
+        </div>
+      </div>
+    }
+</div>

@@ -1,0 +1,31 @@
+<div class="relative">
+
+<div id="remote-user-{{uid}}-container" class="remote-video-container">
+  <p class="m-remote-user-name">{{remoteUserData?.user_name}}</p>
+    <p *ngIf="showVideoRecorderTimer" class="recording-time" >Record: {{(elapsedMillisecond | date:'ss')}}/{{videoRecordingDuration}} sec</p>
+  <canvas  #canvas id="remote-user-{{uid}}-video" class="remote-video" width="1040" height="480"></canvas>
+
+  @if( showSpinner ) {
+    <div class="m-loader-wrapper">
+      <div  class="m-progress-spinner">
+        <div  class="m-progress-spinner-circle"></div>
+      </div>
+    </div>
+  }
+</div>
+
+  @if( showDummyImage ) {
+    <div class="m-user-image-wrapper">
+      <div class="m-user-image-inner">
+          <div class="m-user-name">{{nameInitials}}</div>
+      </div>
+    </div>
+  }
+
+<div style="display: none;" class="control-panel"></div>
+
+<div id="downloadScreenShot" class="hidden">
+  <img #canvas>
+  <a #downloadScreenShot></a>
+</div>
+</div>

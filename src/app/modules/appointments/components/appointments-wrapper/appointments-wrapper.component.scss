@@ -1,0 +1,127 @@
+
+::ng-deep.fc-theme-standard {
+    .fc-dayGridMonth-view {
+        height: calc(100vh - 254px);
+        overflow: auto;
+        .fc-scrollgrid {
+            >thead {
+                position: sticky;
+                top: 0;
+                background-color: var(--m-light-color-900);
+                z-index: 9;
+            }
+        }
+    }
+     th {
+        font-weight: 400;
+        font-family: var(--m-font-semibold);
+    }
+    .fc-header-toolbar {
+        .fc-toolbar-chunk {
+            .fc-button-group {
+                .fc-button {
+                    background-color: var(--m-primary-color-dark);
+                    border-color: var(--m-primary-color-dark);
+                    &:focus {
+                        box-shadow: none;
+                    }
+                }
+            }
+            .fc-dayGridMonth-button {
+                background-color: var(--m-primary-color-dark);
+                color: var(--m-text-color);
+                border: none;
+                padding: 8px 20px;
+                font-family: var( --m-font-semibold);
+                &:focus {
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+    .fc-scrollgrid-sync-table {
+        .fc-day {
+            &.fc-day-today {
+                background-color: var(--m-primary-color-light);
+            }
+            .fc-event {
+                .fc-daygrid-event-dot {
+                    border-color: var(--m-primary-color-dark);
+                }
+                .fc-event-title {
+                    font-weight: normal;
+                    font-family: var( --m-font-semibold);
+                }
+                &.fc-h-event {
+                    background-color: var(--m-light-color-900);
+                    border: 1px solid var(--m-primary-color-dark);
+                    padding: 3px;
+                    text-align: center;
+                    cursor: pointer;
+                    font-size: 12px;
+                    &.m-slot-booked {
+                        background-color: var(--m-primary-color-dark);
+                        border: none;
+                        &::before {
+                            display: none;
+                        }
+                    }
+                    &:hover {
+                        border: none;
+                        &:before {
+                            visibility: visible;
+                        }
+                    }
+                    &:before {
+                        z-index: 10;
+                        content: '\e93d';
+                        font-family: 'primeicons';
+                        position: absolute;
+                        inset: 0;
+                        text-align: center;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background-color: var(--m-error-light-200);
+                        color: var(--m-error-dark);
+                        font-size: 16px;
+                        visibility: hidden;
+                    }
+                    .fc-event-title {
+                        color: var(--m-text-color);
+                    }
+                }
+            }
+            .fc-daygrid-day-frame {
+                padding-bottom: 15px;
+            }
+            .fc-daygrid-day-events {
+                min-height: 110px!important;
+            }
+        }
+    }
+    .fc-today-button {
+        color: var(--m-light-color);
+        background-color: var(--m-text-color)!important;
+        border: 1px solid var(--m-text-color)!important;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-family: var(--m-font-medium);
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+        &:focus,&:active {
+            box-shadow:
+                0 0 0 2px #ffffff,
+                0 0 0 4px var(--m-text-color);
+            outline: none!important;
+        }
+    }
+}
+::ng-deep.fc {
+    .fc-scrollgrid-section-header{
+        &.fc-scrollgrid-section-sticky{
+            > * {
+                top: -20px;
+            }
+        }
+    }
+}

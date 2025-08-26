@@ -1,0 +1,89 @@
+
+// Footer 
+.landing-page-footer {
+    .container {
+        border-top: 1px solid var(--m-text-color);
+        padding-top: 29px;
+        padding-bottom: 15px;
+    }
+    .footer-inner-wrapper {
+        gap: 70px;
+        @media (max-width:991px) {
+            gap: 15px;
+            p-image {
+                img {
+                    width: 120px;
+                }
+            }
+        }
+        @media (max-width:767px) {
+            flex-wrap: wrap;
+        }
+        @media (max-width:575px) {
+            flex-direction: column;
+            gap: 0;
+            p-image {
+                img {
+                    width: 200px;
+                    margin-bottom: 20px;
+                }
+            }
+        }
+        ul {
+            margin: 0;
+            padding: 0;
+            li {
+                padding: 6px 0;
+                a {
+                    color: var(--m-text-color);
+                    text-decoration: none;
+                    text-transform: capitalize;
+                    &:hover {
+                        color: var(--m-primary-color-dark);
+                    }
+                }
+            }
+        }
+        .newletter {
+            position: relative;
+            @media (max-width:767px) {
+                width: 100%;
+            }
+            .p-inputtext {
+                padding: 11px 120px 11px 20px;
+            }
+            .gray-btn {
+                .p-button {
+                    padding: 12px 16px;
+                }
+            }
+            p {
+                a {
+                    color: var(--m-text-color);
+                    text-decoration: none;
+                    font-family: var(--m-font-medium);
+                }
+            }
+        }
+    }
+    .privacy-policy {
+        @media (max-width:767px) {
+            flex-direction: column;
+            text-align: center;
+            gap: 5px;
+        }
+        ul {
+            li {
+                a {
+                    color: var(--m-text-color);
+                    &:hover {
+                        color: var(--m-primary-color-dark);
+                    }
+                }
+            }
+        }
+        p {
+            color: var(--m-text-color);
+        }
+    }
+}

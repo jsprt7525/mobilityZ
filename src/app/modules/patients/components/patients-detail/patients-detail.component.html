@@ -1,0 +1,9 @@
+@if(patientInfo && !documentData){
+<m-user-details [profileInfo]="patientInfo" [appointmentId]="appointmentId" (onClick)="showTable($event)"></m-user-details>
+}
+
+@if(documentData){
+    <ng-container>
+        <m-patient-documents [documentData]='documentData' (hideTable)="hideTable()" ></m-patient-documents>
+    </ng-container>
+}

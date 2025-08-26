@@ -1,0 +1,19 @@
+@if(tableData){
+<m-table class="m-table-without-tabs" [configs]="tableCols" [data]="tableData" (columnClick)="onColumnClick($event)"></m-table>
+}
+
+@if(queryInfo){
+<p-dialog [draggable]="false" header="Query" [(visible)]="visible" [modal]="true" [style]="{ width: '25rem' }">
+    <div>
+        <h3 class="mb-1 m-text-medium text-base">Issue</h3>
+        <p class="text-sm line-height-3">{{queryInfo.title}}</p>
+        <h3 class="mt-3 mb-1 m-text-medium text-base">Description</h3>
+        <p class="mb-2 text-sm line-height-3">{{queryInfo.description}}</p>
+        @if(queryInfo.status=='Pending'){
+        <div class="text-right">
+            <p-button label="Resolve" (onClick)="resolve()" class="primary-btn"></p-button>
+        </div>
+        }
+    </div>
+</p-dialog>
+}

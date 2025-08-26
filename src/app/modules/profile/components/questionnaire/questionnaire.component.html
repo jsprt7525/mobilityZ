@@ -1,0 +1,81 @@
+<div class="questionnaire">
+  <div class="questions">
+    <form [formGroup]="form">
+      @if (configs) { @for (config of configs; track config; let index = $index)
+      {
+      <div class="question-content">
+        @if(config.type !='checkbox' && config.type != 'image') {
+        <ng-container
+          mDynamicField
+          [group]="form"
+          [config]="config"
+          (onChange)="onFormChange($event, config, index)"
+        ></ng-container>
+        @if(this.form.controls[config.key]?.value &&
+        this.form.controls[config.key]?.value?.name === 'Other'){
+        <input
+          placeholder="Enter here..."
+          (blur)="setValue($event, config.key)"
+          type="text"
+          pInputText
+        />
+        } } @else if(config.type == 'checkbox') {
+        <label class="m-form-label">{{ config.index }}. {{ config.label }}</label>
+        <div class="flex flex-wrap column-gap-4 row-gap-2">
+          <p-checkbox
+            [formControl]="getFormControl(config.key)"
+            name="{{ config.key }}"
+            *ngFor="let check of config.options"
+            [label]="check.name"
+            [value]="check"
+            class="m-custom-checkbox"
+            (onChange)="checkboxClick($event, config.key)"
+          ></p-checkbox>
+          @if(this.form.controls[config.key]?.value &&
+          this.form.controls[config.key]?.value[0]?.name === 'Other'){
+          <input
+            placeholder="Enter here..."
+            (blur)="setValue($event, config.key)"
+            type="text"
+            pInputText
+          />
+          }
+        </div>
+        <small
+          class="p-error mt-1 text-xs"
+          *ngIf="form.controls[config.key]?.errors?.['required'] && form.controls[config.key]?.touched"
+        >
+          Answer is required.
+        </small>
+        } @else {
+        <label class="m-form-label">{{ config.index }}. {{ config.label }}</label>
+        <m-file-upload
+          id="profileImg"
+          [maxSize]="maxFileSize"
+          [acceptedFiles]="acceptedFormats"
+          (onUpload)="onUpload($event, config)"
+          type="questionnaire"
+          [class]="'primary-btn'"
+          [buttonLabel]="fileUploadText"
+        ></m-file-upload>
+        <small
+          class="p-error text-xs mt-1 block"
+          *ngIf="form.controls[config.key]?.errors?.['required'] && form.controls[config.key]?.touched"
+        >
+          Answer is required.
+        </small>
+        }
+      </div>
+      } }
+      <div class="mt-5 text-right">
+        <p-button
+          [label]="buttonLabel"
+          (click)="submitForm()"
+          [disabled]="buttonLabel != 'Submit'"
+          class="primary-btn"
+        >
+        </p-button>
+      </div>
+    </form>
+  </div>
+</div>

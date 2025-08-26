@@ -1,0 +1,12 @@
+h3 {
+    font-size: 22px;
+    font-family: var(--font-bold);
+    color: var(--text-color);
+  }
+  
+  .question-heading{
+    font-family: var(--m-font-semibold);
+    &:not(:first-of-type) {
+      margin-top: 35px;
+    }
+  }

@@ -1,0 +1,31 @@
+<div class="mb-5">
+  <p class="mb-3">Please book at least 2 hours before the appointment time for a better acceptance rate.</p>
+  <p-calendar
+    (onMonthChange)="onChange($event)"
+    (onSelect)="onSelect($event)"
+    [inline]="true"
+    [minDate]="today"
+    [disabledDates]="disabledDates"
+    [showOtherMonths]="false"
+  >
+    <ng-template pTemplate="date" let-date>
+      <span [ngStyle]="{backgroundColor: dateHighlight(date.day) ? 'var(--m-primary-color-light)' : 'transparent', color: dateHighlight(date.day) ? 'var(--m-primary-color-dark)' : '#000'}">{{ date.day }}</span>
+    </ng-template>
+  </p-calendar>
+</div>
+<p-dropdown
+  [options]="options"
+  [(ngModel)]="selectedOption"
+  placeholder="Choose Slot"
+  optionLabel="slot"
+  styleClass="w-full"
+  [disabled]="options?.length ? false : true"
+  appendTo="body"
+></p-dropdown>
+<p-button
+  [label]="buttonLabel"
+  class="primary-btn block mt-3"
+  styleClass="w-full"
+  (click)="bookSlot()"
+  [disabled]="selectedOption ? false : true"
+></p-button>

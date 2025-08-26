@@ -1,0 +1,21 @@
+@if (config) {
+<ng-container [formGroup]="group">
+    <div class="relative custom-radio-btn m-control-{{config.key}}">
+        @if(config.label){
+            <label for="{{ config.key }}">
+                @if (config.index) {
+                    {{config.index}}.
+                }
+                {{ config.label }}
+            </label>
+        }
+        <div *ngFor="let option of config.options" class="field-checkbox">
+            <p-radioButton [inputId]="option.key" [value]="getValue(option)" name="{{config.key}}" [formControl]="control" (onClick)="onChange($event)"></p-radioButton>
+            <label [for]="option.key" class="ml-2">{{ option.name }}</label>
+            <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+                {{getError()}}
+            </small>
+        </div>
+    </div>
+</ng-container>
+}

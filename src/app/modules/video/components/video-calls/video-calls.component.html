@@ -1,0 +1,8 @@
+@if (tableHeader) {
+<m-table
+  [configs]="tableHeader"
+  [data]="tableData"
+  (columnClick)="onColumnClick($event)"
+  class="m-table-with-tabs"
+></m-table>
+}

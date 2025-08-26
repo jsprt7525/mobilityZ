@@ -1,0 +1,17 @@
+::ng-deep.p-inputgroup {
+  .p-inputgroup {
+    .p-inputwrapper {
+      .p-inputnumber {
+        .p-inputtext {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
+  }
+  .p-button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    height: 100%;
+  }
+}

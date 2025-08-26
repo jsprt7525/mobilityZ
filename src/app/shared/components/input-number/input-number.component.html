@@ -1,0 +1,19 @@
+@if(config) {
+<div class="relative m-control-{{config.key}}">
+    <label for="{{ config.key }}" class="m-input-label">{{ config.label }}</label>
+    @switch (config.type) {
+    @case ('mask') {
+    <p-inputMask [mask]="config.maskPattern || ''" [formControl]="control" [unmask]="true"></p-inputMask>
+    }
+    @case ('number') {
+    <p-inputNumber inputId="{{ config.key }}" [formControl]="control" [format]="false"
+        [placeholder]="config.placeholder" [maxlength]="config.validations.maxLength"
+        (keypress)="checkRestrictions($event)" styleClass="w-full" class="w-full">
+    </p-inputNumber>
+    }
+    }
+    <small class="p-error text-left absolute top-100 left-0  mt-1 text-xs" *ngIf="!control?.valid && control?.touched">
+        {{getError()}}
+    </small>
+</div>
+}

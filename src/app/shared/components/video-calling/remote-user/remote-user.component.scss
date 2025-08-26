@@ -1,0 +1,37 @@
+.m-loader-wrapper {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,.9);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+  
+    .m-progress-spinner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 80px;
+        width: 80px;
+        background-color: var(--m-primary-color);
+        border-radius: 10px;
+        .m-progress-spinner-circle {
+            border: 3px solid var(--m-primary-color-dark);
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border-top-color: var(--m-primary-color-light);
+            animation: spin 1s linear infinite;
+        }
+    }
+}
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+

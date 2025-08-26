@@ -1,0 +1,17 @@
+::ng-deep {
+    .m-control-message {
+        .p-inputtext {
+           max-height: 182px;
+        }
+    }
+    .m-control-satisfied_experience {
+        display: flex;
+        flex-wrap: wrap;
+        >label {
+            font-family: var(--m-font-family);
+        }
+        .field-checkbox {
+            margin-right: 20px;
+        }
+    }
+}

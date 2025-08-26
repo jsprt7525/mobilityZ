@@ -1,0 +1,90 @@
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 200px;
+    right: 0;
+    padding: 10px 30px;
+    h2 {
+        font-size: 20px;
+        font-family: var(--m-font-medium);
+        color: var(--m-text-color);
+        cursor: context-menu;
+    }
+    .p-input-icon-right {
+        i {
+            color: #000;
+            right: 15px;
+            z-index: 999;
+            transition: .5s;
+        }
+        .p-inputtext {
+            border-radius: 50px;
+            border:none;
+            background-color: var(--m-light-color);
+            padding: 10px 35px 10px 15px;
+            width: 250px;
+            transition: .5s;
+            &:focus {
+                box-shadow: none;
+                transform: scale(1.05);
+                ~ i {
+                    right: 10px;
+                }
+            }
+            &::placeholder {
+                color: var(--m-text-color);
+            }
+        }
+    }
+ 
+    .profile-detail {
+        gap: 11px;
+        cursor: pointer;
+        ::ng-deep.p-image {
+            img {
+                height: 50px;
+                width: 50px;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 3px solid #E6EBF2;
+                padding: 3px;
+            }
+        }
+        .m-name {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--m-font-medium);
+            font-size: 15px;
+            background-color: var(--m-primary-color);
+        }
+        ::ng-deep.p-badge {
+            height: 6px;
+            width: 6px;
+            min-width: 6px;
+            padding: 0;
+            position: absolute;
+            left: 42px;
+            top: 9px;
+        }
+        h4 {
+            font-size: 15px;
+            color: var(--m-text-color);
+            line-height: 20px;
+            font-family: var(--m-font-medium);
+        }
+        p {
+            font-size:11px;
+            color: var(--m-surface-800);
+            line-height: 16px;
+        }
+        i {
+            color: var(--m-primary-color-dark);
+        }
+    }
+  
+}

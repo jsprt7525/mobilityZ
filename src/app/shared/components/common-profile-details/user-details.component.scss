@@ -1,0 +1,37 @@
+.edit_button {
+    margin-left: 20px;
+}
+
+.mz-message-btn {
+    ::ng-deep.p-button {
+        padding: 10px 54px !important;
+        margin-top: 5px !important;
+    }
+}
+::ng-deep.p-menu {
+    top: 38px !important;
+    right: 0;
+    left: auto !important;
+    background-color: var( --m-light-color-900);
+    border: 1px solid var(--m-primary-color-dark);
+    width: auto;
+    .p-menuitem-content {
+        color: var(--m-text-color);
+        background-color: transparent;
+        font-family: var(--m-font-medium);
+        font-size: 14px;
+        &:hover {
+            background-color: var(--m-primary-color-dark);
+            .p-menuitem-link {
+                .p-menuitem-icon,.p-menuitem-text  {
+                    color: var( --m-light-color-900);
+                }
+            }
+        }
+        .p-menuitem-link {
+            .p-menuitem-icon,.p-menuitem-text  {
+                color: var(--m-primary-color-dark);
+            }
+        }
+    }
+}

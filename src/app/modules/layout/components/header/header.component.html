@@ -1,0 +1,70 @@
+<div class="flex align-items-center justify-content-between gap-3 app-header">
+  <h2>{{ pageTitle }}</h2>
+  <div class="flex align-items-center gap-5">
+    <!-- <span class="p-input-icon-right">
+      <input type="text" pInputText placeholder="Search" class="lg:max-w-20rem max-w-10rem" />
+      <i class="pi pi-search"></i>
+    </span> -->
+    <div class="flex align-items-center gap-5">
+      <div class="flex justify-content-center relative">
+        <!-- @if(role != 'admin'){ -->
+        <i (click)="op.toggle($event)" class="pi pi-bell m-primary-color text-3xl cursor-pointer"></i>
+        @if(notifications.length > 0){
+        <span class="m-notification-number">{{ notifications.length > 9 ?  9 + '+' : notifications.length }}</span>
+        }
+        <!-- } -->
+        <p-overlayPanel styleClass="m-notification-overlay" #op>
+          <div class="flex flex-column gap-3 m-notification-dropdown w-22rem">
+            <div>
+              <!-- use this section when no notifications there  -->
+              @if(!notifications.length) {
+              <div class="flex align-items-center justify-content-center flex-column text-center gap-2 py-5">
+                <h3 class="m-text-medium text-lg">No Notification Right Now!</h3>
+              </div>
+              } @else{
+                <h3 class="m-text-medium text-lg p-3">
+                  Notifications
+                </h3>
+              <ul class="list-none p-0 m-0">
+                @for (notification of notifications; track $index) {
+                <li class="text-sm px-3" (click)="onReadNotification(notification)">
+                  <p class="line-height-3">
+                    {{ notification.message }}
+                  </p>
+                  <span class="text-xs text-400">{{
+                    notification?.created_at
+                    }}</span>
+                </li>
+                }
+              </ul>
+              }
+            </div>
+          </div>
+        </p-overlayPanel>
+      </div>
+      <div class="flex align-items-center relative profile-detail" (click)="menu.toggle($event)">
+        <div>
+          <h4>{{ (userData?.name | titlecase) || "--" }}</h4>
+          @if (userData.role == userRole) {
+          <p class="text-right">Orthopedic Surgeon</p>
+          }
+        </div>
+        <div class="relative">
+          @if(this.profilePic){
+          <p-image [src]="profilePic" alt="Image" width="38"></p-image>
+          } @else{
+          <span class="m-name">{{ nameInitials }}</span>
+          }
+          <!-- <p-badge severity="success"></p-badge> -->
+        </div>
+        <i class="pi pi-angle-down"></i>
+      </div>
+      <p-menu #menu [model]="items" [popup]="true" appendTo="body" styleClass="m-my-profile-menu"></p-menu>
+    </div>
+  </div>
+</div>
+<p-toast/>
+
+<audio loop #audio>
+  <source src="../../../../../assets/audio/notification.wav" type="audio/mp3" />
+</audio>

@@ -1,0 +1,82 @@
+.landing-page-header {
+    border-top: 6px solid var(--m-primary-color);
+    position: sticky;
+    left: 0;
+    top: 0;
+    right: 0;
+    background-color: var(--m-light-color-900);
+    z-index: 99;
+    .container {
+        border-bottom: 1px solid var(--m-primary-color);
+        padding: 20px 0;
+    }
+    .p-menubar {
+        padding: 0;
+        background-color: transparent;
+        border: none;
+        .p-menubar-button {
+            &:focus {
+                box-shadow: none;
+            }
+            &:hover {
+                background-color: transparent;
+            }
+            .p-icon {
+                width: 2rem;
+                height: 2rem;
+            }
+        }
+        .p-menubar-root-list {
+            gap: 30px;
+            @media (max-width:960px) {
+                width: 200px;
+                right: 0;
+                left: auto;
+                padding: 15px;
+                border-radius: 20px;
+                gap: 20px;
+
+            }
+            .p-menuitem {
+                .p-menuitem-content {
+                    &:hover {
+                        background-color: transparent;
+                        .p-menuitem-link {
+                            .p-menuitem-text {
+                                color: var(--m-primary-color);
+                            }
+                        }
+                    }
+                    .p-menuitem-link {
+                        padding: 0;
+                        .p-menuitem-text {
+                            color: var(--m-text-color);
+                            font-size: 14px;
+                            text-transform: uppercase;
+                        }
+                        &.p-menuitem-link-active {
+                            .p-menuitem-text {
+                                color: var(--m-primary-color-dark);
+                            }
+                        }
+                    }
+                  
+                }
+                &.p-focus {
+                    .p-menuitem-content {
+                        background-color: transparent;
+                    }
+                }
+            }
+        }
+    }
+    .header-right {
+        gap: 45px;
+        @media (max-width:960px) {
+            gap: 0;
+            .primary-btn,p-image {
+                display: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+<div>
+  <form [formGroup]="ratingForm" class="mb-3">
+    <p class="mb-3 flex align-items-center gap-2">Rate your experience : <ngx-stars (ratingOutput)="showRating($event)"></ngx-stars></p>
+    <p class="mb-1">Leave a comment</p>
+    <textarea rows="5" cols="30" pInputTextarea formControlName="message"></textarea>
+  </form>
+  <div class="text-right">
+    <p-button (click)="submitReview()" class="primary-btn" [disabled]="(!ratingValue)">Submit Review</p-button>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.searchField{
+    max-width: 500px;
+    .pi{
+        color: var(--m-primary-color);
+        width: 20px;
+    }
+    input{
+        border-radius: 5px !important;
+        padding: 9px 30px 9px 38px;
+    }
+}
+.p-input-icon-left{
+    i{
+        &:last-of-type{
+            right: 10px;
+            margin-top: -0.4rem;
+            cursor: pointer;
+        }
+    }
+} 
+
+::ng-deep.m-table-without-tabs {
+    .p-scroller {
+        height: calc(100vh - 300px);
+    }
+    .p-datatable-thead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+    .last-col:not(:last-child) {
+        min-width: 280px;
+    }
+}
+.disabled-link {
+    pointer-events: none;
+    color: gray;
+  }

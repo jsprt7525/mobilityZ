@@ -1,0 +1,41 @@
+<m-auth-wrapper>
+  <form [formGroup]="form">
+    <div class="auth-form">
+      <h2 class="capitalize text-4xl font-normal text-800 m-0">
+        login to your account
+      </h2>
+      <div class="grid">
+        @for (config of configs; track $index) {
+        <div class="col-12 mb-3">
+          <ng-container
+            mDynamicField
+            [group]="form"
+            [config]="config"
+            (onChange)="onFormChange($event)"
+          ></ng-container>
+        </div>
+        }
+      </div>
+      <div class="flex justify-content-end -mt-3">
+        <a class="forgot-password" routerLink="/auth/forgot"
+          >Forgot Password?</a
+        >
+      </div>
+      <p-button
+        label="Login"
+        class="primary-btn block mt-5"
+        styleClass="w-full"
+        (click)="onLoginClick()"
+      ></p-button>
+      @if(!environment?.isAdminEnv) {
+        <div>
+          <p class="divider uppercase text-center">Or</p>
+          <p class="text-center">
+            Don't have an account?
+            <a [routerLink]="'/auth/signup'" class="no-underline">SIGN UP NOW</a>
+          </p>
+        </div>
+      }
+    </div>
+  </form>
+</m-auth-wrapper>

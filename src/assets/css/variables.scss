@@ -1,0 +1,32 @@
+
+:root {
+    --m-primary-color:#b3ecf2;
+    --m-primary-color-light:#e9fafc;
+    --m-primary-color-dark:#6DE5F2;
+    --m-text-color:#595959;
+    --m-text-color-dark:#000;
+    --m-light-color:#F2F2F2;
+    --m-light-color-800:#f9f9f9;
+    --m-light-color-900:#fff;
+    --m-surface-800:#414141;
+    --m-error-light:#FFDCD9;
+    --m-error-light-200:#FFC1C1;
+    --m-error-dark:#FF3B30;
+    --m-warning-light:#FFDFBB;
+    
+    --m-font-family:'poppinsregular';
+    --m-font-thin:'poppinsthin';
+    --m-font-extralight:'poppinsextralight';
+    --m-font-medium:'poppinsmedium';
+    --m-font-semibold:'poppinssemibold';
+    --m-font-bold:'poppinsbold';
+    --m-font-extrabold:'poppinsextrabold';
+    --m-font-black:'poppinsblack';
+
+
+
+    // prime ng 
+    --primary-color:var(--m-primary-color);
+    --text-color:var(--m-text-color);
+    --font-family:var(--m-font-family);
+}

@@ -1,0 +1,61 @@
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  (onHide)="onHideSidebar()"
+  position="right"
+  [dismissible]="false"
+  [closeOnEscape]="isEscape"
+  [showCloseIcon]="false"
+  [modal]="true"
+  [blockScroll]="true"
+>
+  <ng-template pTemplate="header">
+    <h3>Edit Details</h3>
+  </ng-template>
+  <ng-template pTemplate="content">
+    <div class="grid align-items-end">
+      @for (config of configs; track $index) {
+        @if( config.key != 'feet' && config.key != 'inches'){
+          <div class="col-6 mb-1">
+            <div class="flex flex-column gap-2">
+              <ng-container
+                mDynamicField
+                [group]="form"
+                [config]="config"
+              ></ng-container>
+            </div>
+          </div>
+        }
+        @else {
+          <div class="col-3 mb-1">
+            <div class="flex flex-column gap-2">
+              <ng-container
+                mDynamicField
+                [group]="form"
+                [config]="config"
+              ></ng-container>
+            </div>
+          </div>
+        }
+     
+      }
+    </div>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <div class="flex gap-4 align-items-center justify-content-end">
+      @if (!userStorageData.new_login || userStorageData.role != userRole) {
+      <p-button
+        type="button"
+        class="gray-btn"
+        (click)="onHideSidebar()"
+        label="Cancel"
+      ></p-button>
+      }
+      <p-button
+        type="button"
+        class="primary-btn"
+        (click)="onEditProfile()"
+        label="Save"
+      ></p-button>
+    </div>
+  </ng-template>
+</p-sidebar>
